@@ -1,6 +1,6 @@
 # Goryunov-Hawking Universe (Euler-kernel v2.0)
 
-[![Euler-Kernel CI](https://github.comGoryunov-Hawking-Universe/actions/workflows/ci.yml/badge.svg)](https://github.comGoryunov-Hawking-Universe/actions/workflows/ci.yml)
+[![Euler-Kernel CI](https://github.comGoryunov-Hawking-Universe/actions/workflows/ci.yml/badge.svg)](https://github.comGoryunov-Hawking-Universe/actions/workflows/ci.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24691419.svg)](https://doi.org/10.5281/zenodo.24691419)
 
 **A unified cosmological, kinematic, and thermodynamic model of a closed scale-free Universe without an external observer.**
 

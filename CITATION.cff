@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or formal model, please cite it as below."
+title: "The Goryunov-Hawking Universe (Euler-kernel v2.0): A Closed Scale-Free Dynamical System Without an External Observer"
+authors:
+  - family-names: "Loginov"
+    given-names: "Sergey V."
+    alias: "ma555ter"
+date-released: 2026-11-30
+version: "!i"
+doi: "10.5281/zenodo.24691419"
+license: "MIT"
+repository-code: "https://github.com/ma555ter/Goryunov-Hawking-Universe"
+keywords:
+  - "wheel-theory"
+  - "euler-kernel"
+  - "fibonacci-grid"
+  - "cosmological-constant"
+  - "bekenstein-hawking-entropy"
+  - "psl-2-7"
