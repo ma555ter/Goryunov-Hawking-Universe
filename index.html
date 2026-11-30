@@ -4,35 +4,49 @@
 <meta charset="UTF-8">
 <title>Goryunov–Hawking Universe (Euler-kernel v2.0)</title>
 <style>
-  body { background: #0d1117; color: #c9d1d9; font-family: monospace; display: flex; flex-direction: column; align-items: center; padding: 20px; }
-  h1 { color: #58a6ff; margin-bottom: 5px; }
-  canvas { border: 1px solid #30363d; border-radius: 8px; background: #161b22; margin: 15px 0; }
-  .controls { display: flex; gap: 20px; align-items: center; background: #161b22; padding: 15px 25px; border-radius: 8px; border: 1px solid #30363d; }
-  input[type=range] { width: 280px; }
-  button { background: #238636; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-family: monospace; font-weight: bold; }
-  button:hover { background: #2ea043; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; width: 640px; margin-top: 10px; }
-  .card { background: #161b22; border: 1px solid #30363d; padding: 12px; border-radius: 6px; }
-  .val { color: #79c0ff; font-size: 1.1em; font-weight: bold; margin-top: 4px; }
+  body { background: #0d1117; color: #c9d1d9; font-family: monospace; display: flex; flex-direction: column; align-items: center; padding: 18px; margin: 0; }
+  h1 { color: #58a6ff; margin: 5px 0; font-size: 1.5em; }
+  .tabs { display: flex; gap: 10px; margin: 10px 0; }
+  .tab { background: #161b22; color: #8b949e; border: 1px solid #30363d; padding: 7px 16px; border-radius: 6px; cursor: pointer; font-family: monospace; font-weight: bold; }
+  .tab.active { background: #1f6feb; color: #ffffff; border-color: #58a6ff; }
+  canvas { border: 1px solid #30363d; border-radius: 8px; background: #161b22; margin: 10px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+  .controls { display: flex; flex-wrap: wrap; gap: 15px; align-items: center; justify-content: center; background: #161b22; padding: 12px 20px; border-radius: 8px; border: 1px solid #30363d; width: 620px; }
+  input[type=range] { width: 200px; }
+  button.action { background: #238636; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-family: monospace; font-weight: bold; }
+  button.action:hover { background: #2ea043; }
+  button.auto { background: #8957e5; }
+  button.auto:hover { background: #a371f7; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 660px; margin-top: 12px; }
+  .card { background: #161b22; border: 1px solid #30363d; padding: 10px 12px; border-radius: 6px; }
+  .val { color: #79c0ff; font-size: 1.05em; font-weight: bold; margin-top: 4px; }
   .omega { color: #ff7b72; }
 </style>
 </head>
 <body>
   <h1>Goryunov–Hawking Universe (Euler-kernel v2.0)</h1>
-  <div>Closed Scale-Free Dynamical System | Z<sub>7</sub> Orbit &amp; Fibonacci Horizon</div>
-  <canvas id="canvas" width="640" height="420"></canvas>
-  <div class="controls">
-    <label>Scale Step <b>n</b>: <span id="nVal">8</span> / 287</label>
-    <input type="range" id="scaleSlider" min="1" max="287" value="8">
-    <button id="playBtn">Play Planck Meander (168 Hz)</button>
+  <div>Closed Scale-Free Dynamical System | Live Z<sub>7</sub> Orbit &amp; PSL(2,7) Gear Kinematics</div>
+
+  <div class="tabs">
+    <button class="tab active" id="tabSpiral">1. Z<sub>7</sub> Spiral &amp; Horizon (&Omega;)</button>
+    <button class="tab" id="tabGears">2. Gears z=21 / z=24 (Sync 168)</button>
   </div>
+
+  <canvas id="canvas" width="660" height="400"></canvas>
+
+  <div class="controls">
+    <label>Scale <b>n</b>: <span id="nVal">8</span> / 287</label>
+    <input type="range" id="scaleSlider" min="1" max="287" value="8">
+    <button class="action auto" id="autoBtn">Auto-Evolve: OFF</button>
+    <button class="action" id="playBtn">Play Meander (168 Hz)</button>
+  </div>
+
   <div class="stats">
     <div class="card"><div>Cosmological &Lambda;</div><div class="val" id="lambdaVal">-</div></div>
     <div class="card"><div>Grid Entropy S<sub>grid</sub></div><div class="val" id="sGridVal">-</div></div>
     <div class="card"><div>Holographic S<sub>holo</sub></div><div class="val" id="sHoloVal">-</div></div>
-    <div class="card"><div>Resonance Status</div><div class="val" id="resVal">-</div></div>
-    <div class="card"><div>Information (bits)</div><div class="val" id="bitsVal">-</div></div>
-    <div class="card"><div>Boundary State</div><div class="val omega">&iota;(7) = &Omega; (0/0)</div></div>
+    <div class="card"><div>Active Resonance</div><div class="val" id="resVal">-</div></div>
+    <div class="card"><div>Gear Sync / Phase</div><div class="val" id="phaseVal">-</div></div>
+    <div class="card"><div>Singularity Gate</div><div class="val omega" id="omegaState">&iota;(7) = &Omega; (0/0)</div></div>
   </div>
 
 <script>
@@ -41,12 +55,61 @@ const ctx = canvas.getContext("2d");
 const slider = document.getElementById("scaleSlider");
 const phi = (1 + Math.sqrt(5)) / 2;
 
-function draw(n) {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  const cx = canvas.width / 2, cy = canvas.height / 2;
-  const maxR = 175;
+let mode = "spiral"; // "spiral" or "gears"
+let nScale = 8;
+let phaseFloat = 0.0;
+let gearAngle1 = 0.0;
+let autoEvolve = false;
+let omegaFlash = 0;
 
-  // Draw 7 symmetry rays of Z_7
+document.getElementById("tabSpiral").onclick = () => {
+  mode = "spiral";
+  document.getElementById("tabSpiral").classList.add("active");
+  document.getElementById("tabGears").classList.remove("active");
+};
+document.getElementById("tabGears").onclick = () => {
+  mode = "gears";
+  document.getElementById("tabGears").classList.add("active");
+  document.getElementById("tabSpiral").classList.remove("active");
+};
+
+document.getElementById("autoBtn").onclick = (e) => {
+  autoEvolve = !autoEvolve;
+  e.target.textContent = autoEvolve ? "Auto-Evolve: ON" : "Auto-Evolve: OFF";
+};
+
+slider.oninput = (e) => { nScale = parseInt(e.target.value); };
+
+function updateMetrics(n, jInt, syncCount) {
+  const log10F = n * Math.log10(phi) - 0.5 * Math.log10(5);
+  const log10Lambda = -2 * log10F;
+  const sGrid = Math.max(0, 2 * n * Math.log(phi) - Math.log(5));
+
+  document.getElementById("nVal").textContent = n;
+  slider.value = n;
+  document.getElementById("lambdaVal").textContent = n === 1 ? "1.00e+0" : `~10^(${log10Lambda.toFixed(1)})`;
+  document.getElementById("sGridVal").textContent = `${sGrid.toFixed(2)} nat`;
+  document.getElementById("sHoloVal").textContent = n === 1 ? "1.00e+0" : `~10^(${(-log10Lambda).toFixed(1)})`;
+
+  if (mode === "spiral") {
+    document.getElementById("phaseVal").textContent = `Z_7 step j = ${jInt} / 7`;
+  } else {
+    document.getElementById("phaseVal").textContent = `Teeth: ${syncCount % 168} / 168`;
+  }
+
+  let res = [];
+  if (n % 8 === 0) res.push("k_21");
+  if (n % 24 === 0) res.push("k_24");
+  if (n % 168 === 0) res.push("G_168");
+  if (n === 287) res.push("HORIZON 287");
+  document.getElementById("resVal").textContent = res.length ? res.join(" | ") : "Nominal Z_7";
+}
+
+function drawSpiral() {
+  const cx = canvas.width / 2, cy = canvas.height / 2;
+  const maxR = 165;
+
+  // 7 symmetry rays
   for (let j = 0; j < 7; j++) {
     const a = (2 * Math.PI * j) / 7;
     ctx.beginPath();
@@ -62,57 +125,122 @@ function draw(n) {
     ctx.fillText(lbl, cx + (maxR + 14) * Math.cos(a) - 12, cy + (maxR + 14) * Math.sin(a) + 4);
   }
 
-  // Draw quasi-periodic Fibonacci spiral layers
-  const visibleLayers = Math.min(n, 7);
-  for (let l = 0; l < visibleLayers; l++) {
-    const baseR = 25 + (l / visibleLayers) * (maxR - 35);
+  // Fibonacci rings
+  const layers = Math.min(nScale, 7);
+  for (let l = 0; l < layers; l++) {
+    const baseR = 25 + (l / layers) * (maxR - 35);
     ctx.beginPath();
-    for (let step = 0; step <= 60; step++) {
-      const frac = step / 60;
+    for (let s = 0; s <= 60; s++) {
+      const frac = s / 60;
       const angle = frac * 2 * Math.PI * (6 / 7);
       const r = baseR + frac * 14;
-      const x = cx + r * Math.cos(angle);
-      const y = cy + r * Math.sin(angle);
-      if (step === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      const x = cx + r * Math.cos(angle), y = cy + r * Math.sin(angle);
+      if (s === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = l === visibleLayers - 1 ? "#58a6ff" : "#238636";
-    ctx.lineWidth = l === visibleLayers - 1 ? 2.5 : 1.3;
+    ctx.strokeStyle = l === layers - 1 ? "#58a6ff" : "#238636";
+    ctx.lineWidth = l === layers - 1 ? 2.5 : 1.2;
     ctx.stroke();
-
-    // Reset node Omega at j=7
-    const ox = cx + (baseR + 14) * Math.cos(0);
-    const oy = cy + (baseR + 14) * Math.sin(0);
-    ctx.fillStyle = "#ff7b72";
-    ctx.beginPath();
-    ctx.arc(ox, oy, 4, 0, 2 * Math.PI);
-    ctx.fill();
   }
 
-  // Update physical metrics (log10 approximation for arbitrary n up to 287)
-  const log10F = n * Math.log10(phi) - 0.5 * Math.log10(5);
-  const log10Lambda = -2 * log10F;
-  const sGrid = 2 * n * Math.log(phi) - Math.log(5);
-  const bits = sGrid / Math.LN2;
+  // Live orbiting particle
+  const activeR = 25 + ((layers - 1) / layers) * (maxR - 35) + (phaseFloat / 7) * 14;
+  const activeA = (phaseFloat / 7) * 2 * Math.PI;
+  const px = cx + activeR * Math.cos(activeA);
+  const py = cy + activeR * Math.sin(activeA);
 
-  document.getElementById("nVal").textContent = n;
-  document.getElementById("lambdaVal").textContent = n === 1 ? "1.00e+0" : `~10^(${log10Lambda.toFixed(1)})`;
-  document.getElementById("sGridVal").textContent = `${Math.max(0, sGrid).toFixed(2)} nat`;
-  document.getElementById("sHoloVal").textContent = n === 1 ? "1.00e+0" : `~10^(${(-log10Lambda).toFixed(1)})`;
-  document.getElementById("bitsVal").textContent = `${Math.max(0, bits).toFixed(1)} bits`;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(px, py);
+  ctx.strokeStyle = "rgba(88, 166, 255, 0.45)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
 
-  let res = [];
-  if (n % 8 === 0) res.push("k_21 (Div by 7)");
-  if (n % 24 === 0) res.push("k_24 (Pisano)");
-  if (n % 168 === 0) res.push("G_168 (PSL(2,7))");
-  if (n === 287) res.push("HORIZON N=287");
-  document.getElementById("resVal").textContent = res.length ? res.join(" | ") : "Nominal Z_7";
+  ctx.beginPath();
+  ctx.arc(px, py, omegaFlash > 0 ? 9 : 6, 0, 2 * Math.PI);
+  ctx.fillStyle = omegaFlash > 0 ? "#ff7b72" : "#79c0ff";
+  ctx.fill();
 }
 
-slider.addEventListener("input", (e) => draw(parseInt(e.target.value)));
-draw(8);
+function drawGear(cx, cy, teeth, pitchR, angle, fillCol, strokeCol) {
+  const outerR = pitchR + 7, rootR = pitchR - 8;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(angle);
+  ctx.beginPath();
+  const step = (2 * Math.PI) / teeth;
+  for (let i = 0; i < teeth; i++) {
+    const a0 = i * step;
+    const pts = [
+      [rootR * Math.cos(a0), rootR * Math.sin(a0)],
+      [rootR * Math.cos(a0 + 0.2 * step), rootR * Math.sin(a0 + 0.2 * step)],
+      [outerR * Math.cos(a0 + 0.3 * step), outerR * Math.sin(a0 + 0.3 * step)],
+      [outerR * Math.cos(a0 + 0.5 * step), outerR * Math.sin(a0 + 0.5 * step)],
+      [rootR * Math.cos(a0 + 0.6 * step), rootR * Math.sin(a0 + 0.6 * step)],
+      [rootR * Math.cos(a0 + 0.8 * step), rootR * Math.sin(a0 + 0.8 * step)]
+    ];
+    pts.forEach((p, idx) => (i === 0 && idx === 0) ? ctx.moveTo(p, p) : ctx.lineTo(p, p));
+  }
+  ctx.closePath();
+  ctx.fillStyle = fillCol;
+  ctx.fill();
+  ctx.strokeStyle = strokeCol;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Reference tooth marker
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(outerR, 0);
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawGears() {
+  const r1 = 84, r2 = 96; // ratio 21 : 24
+  const cx1 = 235, cx2 = cx1 + r1 + r2, cy = 200;
+  const gearAngle2 = -gearAngle1 * (21 / 24) + Math.PI / 24;
+
+  drawGear(cx1, cy, 21, r1, gearAngle1, "rgba(255, 123, 114, 0.2)", "#ff7b72");
+  drawGear(cx2, cy, 24, r2, gearAngle2, "rgba(63, 185, 80, 0.2)", "#3fb950");
+
+  ctx.fillStyle = "#c9d1d9";
+  ctx.font = "13px monospace";
+  ctx.fillText("z1 = 21 (Staccato)", cx1 - 65, cy + r1 + 35);
+  ctx.fillText("z2 = 24 (Legato)", cx2 - 60, cy + r2 + 35);
+  ctx.fillStyle = "#58a6ff";
+  ctx.fillText("LCM(21, 24) = 168 | PSL(2,7) Gear Synchronization", 145, 35);
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Advance continuous phase
+  phaseFloat += 0.045;
+  gearAngle1 += 0.018;
+  if (omegaFlash > 0) omegaFlash--;
+
+  if (phaseFloat >= 7.0) {
+    phaseFloat = 0.0;
+    omegaFlash = 14;
+    if (autoEvolve) {
+      nScale = nScale < 287 ? nScale + 1 : 1;
+    }
+  }
+
+  if (mode === "spiral") drawSpiral(); else drawGears();
+
+  const jInt = Math.floor(phaseFloat);
+  const teethPassed = Math.floor((gearAngle1 / (2 * Math.PI)) * 21);
+  updateMetrics(nScale, jInt, teethPassed);
+
+  requestAnimationFrame(animate);
+}
+animate();
 
 // Web Audio API: 168 Hz Z_7 Meander Synthesizer
-document.getElementById("playBtn").addEventListener("click", () => {
+document.getElementById("playBtn").onclick = () => {
   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   const baseFreq = 168.0;
   for (let j = 0; j < 7; j++) {
@@ -122,12 +250,12 @@ document.getElementById("playBtn").addEventListener("click", () => {
     osc.frequency.value = baseFreq * Math.pow(2, j / 7);
     gain.gain.setValueAtTime(0.12, audioCtx.currentTime + j * 0.18);
     gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (j + 1) * 0.18);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(audioCtx.currentTime + j * 0.18);
-    osc.stop(audioCtx.currentTime + (j + 1) * 0.18);
-  }
-});
-</script>
-</body>
-</html>
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+osc.start(audioCtx.currentTime + j * 0.18);
+osc.stop(audioCtx.currentTime + (j + 1) * 0.18);
+}
+};
+
+
+
