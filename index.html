@@ -13,7 +13,6 @@
   .controls { display: flex; flex-wrap: wrap; gap: 15px; align-items: center; justify-content: center; background: #161b22; padding: 12px 20px; border-radius: 8px; border: 1px solid #30363d; width: 620px; }
   input[type=range] { width: 200px; }
   button.action { background: #238636; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-family: monospace; font-weight: bold; }
-  button.action:hover { background: #2ea043; }
   button.auto { background: #8957e5; }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 660px; margin-top: 12px; }
   .card { background: #161b22; border: 1px solid #30363d; padding: 10px 12px; border-radius: 6px; }
@@ -24,21 +23,17 @@
 <body>
   <h1>Goryunov-Hawking Universe (Euler-kernel v2.0)</h1>
   <div>Closed Scale-Free Dynamical System | Live Z<sub>7</sub> Orbit &amp; PSL(2,7) Gear Kinematics</div>
-
   <div class="tabs">
     <button class="tab active" id="tabSpiral">1. Z<sub>7</sub> Spiral &amp; Horizon (&Omega;)</button>
     <button class="tab" id="tabGears">2. Gears z=21 / z=24 (Sync 168)</button>
   </div>
-
   <canvas id="canvas" width="660" height="400"></canvas>
-
   <div class="controls">
     <label>Scale <b>n</b>: <span id="nVal">8</span> / 287</label>
     <input type="range" id="scaleSlider" min="1" max="287" value="8">
     <button class="action auto" id="autoBtn">Auto-Evolve: OFF</button>
     <button class="action" id="playBtn">Play Meander (168 Hz)</button>
   </div>
-
   <div class="stats">
     <div class="card"><div>Cosmological &Lambda;</div><div class="val" id="lambdaVal">-</div></div>
     <div class="card"><div>Grid Entropy S<sub>grid</sub></div><div class="val" id="sGridVal">-</div></div>
@@ -47,19 +42,17 @@
     <div class="card"><div>Gear Sync / Phase</div><div class="val" id="phaseVal">-</div></div>
     <div class="card"><div>Singularity Gate</div><div class="val omega">&iota;(7) = &Omega; (0/0)</div></div>
   </div>
-
 <script>
-const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
-const slider = document.getElementById("scaleSlider");
-const phi = (1 + Math.sqrt(5)) / 2;
-
-let mode = "spiral";
-let nScale = 8;
-let phaseFloat = 0.0;
-let gearAngle1 = 0.0;
-let autoEvolve = false;
-let omegaFlash = 0;
+var canvas = document.getElementById("canvas");
+var ctx = canvas.getContext("2d");
+var slider = document.getElementById("scaleSlider");
+var phi = (1 + Math.sqrt(5)) / 2;
+var mode = "spiral";
+var nScale = 8;
+var phaseFloat = 0.0;
+var gearAngle1 = 0.0;
+var autoEvolve = false;
+var omegaFlash = 0;
 
 document.getElementById("tabSpiral").onclick = function() {
   mode = "spiral";
@@ -71,32 +64,23 @@ document.getElementById("tabGears").onclick = function() {
   this.classList.add("active");
   document.getElementById("tabSpiral").classList.remove("active");
 };
-
 document.getElementById("autoBtn").onclick = function() {
   autoEvolve = !autoEvolve;
   this.textContent = autoEvolve ? "Auto-Evolve: ON" : "Auto-Evolve: OFF";
 };
-
 slider.oninput = function(e) { nScale = parseInt(e.target.value, 10); };
 
 function updateMetrics(n, jInt, syncCount) {
-  const log10F = n * Math.log10(phi) - 0.5 * Math.log10(5);
-  const log10Lambda = -2 * log10F;
-  const sGrid = Math.max(0, 2 * n * Math.log(phi) - Math.log(5));
-
+  var log10F = n * Math.log10(phi) - 0.5 * Math.log10(5);
+  var log10Lambda = -2 * log10F;
+  var sGrid = Math.max(0, 2 * n * Math.log(phi) - Math.log(5));
   document.getElementById("nVal").textContent = n;
   slider.value = n;
   document.getElementById("lambdaVal").textContent = n === 1 ? "1.00e+0" : "~10^(" + log10Lambda.toFixed(1) + ")";
   document.getElementById("sGridVal").textContent = sGrid.toFixed(2) + " nat";
   document.getElementById("sHoloVal").textContent = n === 1 ? "1.00e+0" : "~10^(" + (-log10Lambda).toFixed(1) + ")";
-
-  if (mode === "spiral") {
-    document.getElementById("phaseVal").textContent = "Z_7 step j = " + jInt + " / 7";
-  } else {
-    document.getElementById("phaseVal").textContent = "Teeth: " + (syncCount % 168) + " / 168";
-  }
-
-  let res = [];
+  document.getElementById("phaseVal").textContent = (mode === "spiral") ? ("Z_7 step j = " + jInt + " / 7") : ("Teeth: " + (syncCount % 168) + " / 168");
+  var res = [];
   if (n % 8 === 0) res.push("k_21");
   if (n % 24 === 0) res.push("k_24");
   if (n % 168 === 0) res.push("G_168");
@@ -105,52 +89,43 @@ function updateMetrics(n, jInt, syncCount) {
 }
 
 function drawSpiral() {
-  const cx = canvas.width / 2, cy = canvas.height / 2;
-  const maxR = 165;
-
-  for (let j = 0; j < 7; j++) {
-    const a = (2 * Math.PI * j) / 7;
+  var cx = 330, cy = 200, maxR = 165;
+  for (var j = 0; j < 7; j++) {
+    var a = (2 * Math.PI * j) / 7;
     ctx.beginPath();
     ctx.moveTo(cx, cy);
     ctx.lineTo(cx + maxR * Math.cos(a), cy + maxR * Math.sin(a));
     ctx.strokeStyle = j === 0 ? "#ff7b72" : "#30363d";
     ctx.lineWidth = j === 0 ? 2 : 1;
     ctx.stroke();
-
     ctx.fillStyle = j === 0 ? "#ff7b72" : "#8b949e";
     ctx.font = "12px monospace";
-    const lbl = j === 0 ? "0 / Omega" : "j=" + j;
-    ctx.fillText(lbl, cx + (maxR + 14) * Math.cos(a) - 14, cy + (maxR + 14) * Math.sin(a) + 4);
+    ctx.fillText(j === 0 ? "0 / Omega" : "j=" + j, cx + (maxR + 14) * Math.cos(a) - 14, cy + (maxR + 14) * Math.sin(a) + 4);
   }
-
-  const layers = Math.min(nScale, 7);
-  for (let l = 0; l < layers; l++) {
-    const baseR = 25 + (l / layers) * (maxR - 35);
+  var layers = Math.min(nScale, 7);
+  for (var l = 0; l < layers; l++) {
+    var baseR = 25 + (l / layers) * (maxR - 35);
     ctx.beginPath();
-    for (let s = 0; s <= 60; s++) {
-      const frac = s / 60;
-      const angle = frac * 2 * Math.PI * (6 / 7);
-      const r = baseR + frac * 14;
-      const x = cx + r * Math.cos(angle), y = cy + r * Math.sin(angle);
+    for (var s = 0; s <= 60; s++) {
+      var frac = s / 60;
+      var angle = frac * 2 * Math.PI * (6 / 7);
+      var r = baseR + frac * 14;
+      var x = cx + r * Math.cos(angle), y = cy + r * Math.sin(angle);
       if (s === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.strokeStyle = l === layers - 1 ? "#58a6ff" : "#238636";
     ctx.lineWidth = l === layers - 1 ? 2.5 : 1.2;
     ctx.stroke();
   }
-
-  const activeR = 25 + ((layers - 1) / layers) * (maxR - 35) + (phaseFloat / 7) * 14;
-  const activeA = (phaseFloat / 7) * 2 * Math.PI;
-  const px = cx + activeR * Math.cos(activeA);
-  const py = cy + activeR * Math.sin(activeA);
-
+  var activeR = 25 + ((layers - 1) / layers) * (maxR - 35) + (phaseFloat / 7) * 14;
+  var activeA = (phaseFloat / 7) * 2 * Math.PI;
+  var px = cx + activeR * Math.cos(activeA), py = cy + activeR * Math.sin(activeA);
   ctx.beginPath();
   ctx.moveTo(cx, cy);
   ctx.lineTo(px, py);
   ctx.strokeStyle = "rgba(88, 166, 255, 0.5)";
   ctx.lineWidth = 2;
   ctx.stroke();
-
   ctx.beginPath();
   ctx.arc(px, py, omegaFlash > 0 ? 9 : 6, 0, 2 * Math.PI);
   ctx.fillStyle = omegaFlash > 0 ? "#ff7b72" : "#79c0ff";
@@ -158,53 +133,37 @@ function drawSpiral() {
 }
 
 function drawGear(cx, cy, teeth, pitchR, angle, fillCol, strokeCol) {
-  const outerR = pitchR + 7, rootR = pitchR - 8;
+  var outerR = pitchR + 7, rootR = pitchR - 8;
   ctx.save();
   ctx.translate(cx, cy);
   ctx.rotate(angle);
   ctx.beginPath();
-  const step = (2 * Math.PI) / teeth;
-  for (let i = 0; i < teeth; i++) {
-    const a0 = i * step;
-    const x0 = rootR * Math.cos(a0), y0 = rootR * Math.sin(a0);
-    const x1 = rootR * Math.cos(a0 + 0.2 * step), y1 = rootR * Math.sin(a0 + 0.2 * step);
-    const x2 = outerR * Math.cos(a0 + 0.3 * step), y2 = outerR * Math.sin(a0 + 0.3 * step);
-    const x3 = outerR * Math.cos(a0 + 0.5 * step), y3 = outerR * Math.sin(a0 + 0.5 * step);
-    const x4 = rootR * Math.cos(a0 + 0.6 * step), y4 = rootR * Math.sin(a0 + 0.6 * step);
-    const x5 = rootR * Math.cos(a0 + 0.8 * step), y5 = rootR * Math.sin(a0 + 0.8 * step);
+  var step = (2 * Math.PI) / teeth;
+  for (var i = 0; i < teeth; i++) {
+    var a0 = i * step;
+    var x0 = rootR * Math.cos(a0), y0 = rootR * Math.sin(a0);
+    var x1 = rootR * Math.cos(a0 + 0.2 * step), y1 = rootR * Math.sin(a0 + 0.2 * step);
+    var x2 = outerR * Math.cos(a0 + 0.3 * step), y2 = outerR * Math.sin(a0 + 0.3 * step);
+    var x3 = outerR * Math.cos(a0 + 0.5 * step), y3 = outerR * Math.sin(a0 + 0.5 * step);
+    var x4 = rootR * Math.cos(a0 + 0.6 * step), y4 = rootR * Math.sin(a0 + 0.6 * step);
+    var x5 = rootR * Math.cos(a0 + 0.8 * step), y5 = rootR * Math.sin(a0 + 0.8 * step);
     if (i === 0) ctx.moveTo(x0, y0); else ctx.lineTo(x0, y0);
-    ctx.lineTo(x1, y1);
-    ctx.lineTo(x2, y2);
-    ctx.lineTo(x3, y3);
-    ctx.lineTo(x4, y4);
-    ctx.lineTo(x5, y5);
+    ctx.lineTo(x1, y1); ctx.lineTo(x2, y2); ctx.lineTo(x3, y3); ctx.lineTo(x4, y4); ctx.lineTo(x5, y5);
   }
   ctx.closePath();
-  ctx.fillStyle = fillCol;
-  ctx.fill();
-  ctx.strokeStyle = strokeCol;
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.moveTo(0, 0);
-  ctx.lineTo(outerR, 0);
-  ctx.strokeStyle = "#ffffff";
-  ctx.lineWidth = 2;
-  ctx.stroke();
+  ctx.fillStyle = fillCol; ctx.fill();
+  ctx.strokeStyle = strokeCol; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(outerR, 0);
+  ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.stroke();
   ctx.restore();
 }
 
 function drawGears() {
-  const r1 = 84, r2 = 96;
-  const cx1 = 235, cx2 = cx1 + r1 + r2, cy = 200;
-  const gearAngle2 = -gearAngle1 * (21 / 24) + Math.PI / 24;
-
+  var r1 = 84, r2 = 96, cx1 = 235, cx2 = 415, cy = 200;
+  var gearAngle2 = -gearAngle1 * (21 / 24) + Math.PI / 24;
   drawGear(cx1, cy, 21, r1, gearAngle1, "rgba(255, 123, 114, 0.2)", "#ff7b72");
   drawGear(cx2, cy, 24, r2, gearAngle2, "rgba(63, 185, 80, 0.2)", "#3fb950");
-
-  ctx.fillStyle = "#c9d1d9";
-  ctx.font = "13px monospace";
+  ctx.fillStyle = "#c9d1d9"; ctx.font = "13px monospace";
   ctx.fillText("z1 = 21 (Staccato)", cx1 - 65, cy + r1 + 35);
   ctx.fillText("z2 = 24 (Legato)", cx2 - 60, cy + r2 + 35);
   ctx.fillStyle = "#58a6ff";
@@ -213,35 +172,27 @@ function drawGears() {
 
 function animate() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-
   phaseFloat += 0.045;
   gearAngle1 += 0.018;
   if (omegaFlash > 0) omegaFlash--;
-
   if (phaseFloat >= 7.0) {
     phaseFloat = 0.0;
     omegaFlash = 14;
-    if (autoEvolve) {
-      nScale = nScale < 287 ? nScale + 1 : 1;
-    }
+    if (autoEvolve) nScale = nScale < 287 ? nScale + 1 : 1;
   }
-
   if (mode === "spiral") drawSpiral(); else drawGears();
-
-  const jInt = Math.floor(phaseFloat);
-  const teethPassed = Math.floor((gearAngle1 / (2 * Math.PI)) * 21);
-  updateMetrics(nScale, jInt, teethPassed);
-
+  updateMetrics(nScale, Math.floor(phaseFloat), Math.floor((gearAngle1 / (2 * Math.PI)) * 21));
   requestAnimationFrame(animate);
 }
 animate();
 
 document.getElementById("playBtn").onclick = function() {
-  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  const baseFreq = 168.0;
-  for (let j = 0; j < 7; j++) {
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
+  var AudioCtx = window.AudioContext || window.webkitAudioContext;
+  var audioCtx = new AudioCtx();
+  var baseFreq = 168.0;
+  for (var j = 0; j < 7; j++) {
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
     osc.type = j % 2 === 0 ? "sine" : "square";
     osc.frequency.value = baseFreq * Math.pow(2, j / 7);
     gain.gain.setValueAtTime(0.12, audioCtx.currentTime + j * 0.18);
@@ -254,3 +205,4 @@ document.getElementById("playBtn").onclick = function() {
 };
 </script>
 </body>
+</html>
