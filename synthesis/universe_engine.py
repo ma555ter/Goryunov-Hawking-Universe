@@ -68,7 +68,7 @@ class GoryunovHawkingUniverse:
         self.state_w = WheelElement(1 + 0j)
 
     def iota(self, j: int) -> WheelElement:
-        """Орбитальная проекция iota(j) = exp(2*pi*i*j/7), iota(7) = OMEGA."""
+        """Орbitsальная проекция iota(j) = exp(2*pi*i*j/7), iota(7) = OMEGA."""
         if j < self.LIMIT_Z7:
             angle = 2.0 * math.pi * j / self.LIMIT_Z7
             return WheelElement(cmath.exp(1j * angle))
@@ -141,7 +141,7 @@ def run_simulation():
     target_acts = 287 * 8
 
     print("=" * 88)
-    print("СИМУЛЯЦИЯ ВСЕЛЕННОЙ ГОРЮНОВА — ХОКИНГА (Euler-kernel v2.0)")
+    print("GORYUNOV-HAWKING UNIVERSE SIMULATION (Euler-kernel v2.0)")
     print("=" * 88)
 
     for _ in range(target_acts):
@@ -152,10 +152,10 @@ def run_simulation():
 
         if is_k21_first or is_m504_first or is_horizon:
             res_str = ", ".join(snap["resonances"])
-            print(f"Акт #{snap['act']:<4} | Масштаб n={snap['n']:<3} | W={snap['W']:<18} | |det M|={snap['det_M']}")
+            print(f"Act #{snap['act']:<4} | Scale n={snap['n']:<3} | W={snap['W']:<18} | |det M|={snap['det_M']}")
             print(f"   [Thermodynamics] Λ = {snap['Lambda']:<10} | S_grid = {snap['S_grid']:<6} | S_holo = {snap['S_holo']}")
-            print(f"   [mc² = hν]       ν/ν_P = {snap['nu_planck']:<10} | [Information] {snap['info_bits']} бит")
-            print(f"   [Резонансы]      {res_str}")
+            print(f"   [mc² = hν]       ν/ν_P = {snap['nu_planck']:<10} | [Information] {snap['info_bits']} bits")
+            print(f"   [Resonances]      {res_str}")
             print("-" * 88)
 
 

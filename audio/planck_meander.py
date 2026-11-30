@@ -2,7 +2,7 @@
 """
 PLANCK MEANDER & SPHERES MUSIC GENERATOR (Euler-kernel v2.0)
 Генератор акустической проекции Вселенной Горюнова — Хокинга:
-- Базовая частота: 168 Гц (НОК(21, 24) = |PSL(2,7)|)
+- Base frequency: 168 Гц (НОК(21, 24) = |PSL(2,7)|)
 - Звукоряд: 7-ступенная симметрия Z_7 (f_j = 168 * 2^(j/7))
 - Сингулярность Omega (j=7): фазовый сброс и тишина (0/0)
 - Текстура: Меандр Staccato-21 (дискретные импульсы) + Сферы Legato-24 (плавная гармоника)
@@ -73,8 +73,8 @@ def render_planck_meander(filename="audio/planck_meander.wav"):
         wav_file.writeframes(frames)
 
     duration_sec = total_steps * STEP_DURATION
-    print(f"[OK] Сгенерирован файл: {filename} ({duration_sec:.2f} сек, 44.1 kHz, 16-bit PCM)")
-    print(f"[INFO] Базовая частота: {BASE_FREQ} Гц | Звукоряд: Z_7 (7-EDO) | Узел финала: F_8 = 21")
+    print(f"[OK] Generated WAV file: {filename} ({duration_sec:.2f} сек, 44.1 kHz, 16-bit PCM)")
+    print(f"[INFO] Base frequency: {BASE_FREQ} Гц | Звукоряд: Z_7 (7-EDO) | Узел финала: F_8 = 21")
 
 
 if __name__ == "__main__":
@@ -82,5 +82,5 @@ if __name__ == "__main__":
     render_planck_meander(out_path)
     # Автоматическое проигрывание на macOS (если доступна утилита afplay)
     if os.path.exists("/usr/bin/afplay"):
-        print("[PLAY] Воспроизведение через macOS afplay...")
+        print("[PLAY] Playing via macOS afplay...")
         subprocess.run(["/usr/bin/afplay", out_path])
