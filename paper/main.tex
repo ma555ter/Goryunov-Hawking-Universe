@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,amsfonts}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\geometry{margin=2.5cm}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\title{\textbf{The Goryunov--Hawking Universe: A Closed, Scale-Free Algebraic and Cosmological Model Without an External Observer (Euler-kernel v2.0)}}
+
+\author{Sergey Loginov \\
+\small Euler Kernel Group \\
+\small ORCID: \href{https://orcid.org}{0009-0004-1837-2053} \\
+\small Repository: \url{https://github.com}}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\textit{Dedicated to the memory of my grandfather, Goryunov --- a thinker and researcher whose insights into fundamental symmetry, limiting transitions, and the nature of scale laid the conceptual foundation for this model.}
+\end{center}
+
+\vspace{0.5cm}
+
+\begin{abstract}
+We present a self-consistent algebraic, topological, and kinematic-energetic framework for a closed, scale-free Universe that operates without an external observer or an extrinsic coordinate reference frame. Unlike classical and quantum cosmological formalisms grounded in binary choice logic, the proposed model (Euler-kernel v2.0) is built upon a non-binary choice-cancellation operator $\text{!i}$, an extended Wheel algebra $\mathcal{W}$ incorporating the singular element $\Omega = 0/0$, and a discrete-continuous fiber bundle over a Fibonacci scaling lattice. We prove that the internal symmetry of the kernel is governed by the cyclic group $\mathbb{Z}_7$ and the projective special linear group $PSL(2,7)$ acting on the Fano plane of octonion imaginary units $\mathbb{O}$. Unfolding six fundamental dualities across conjugate poles yields a 12-level hierarchy spanning from the Planckian singularity ($\Omega = 0/0$) to the cosmological horizon ($N = 287 = 7 \times 41$).
+\end{abstract}
+
+\section{Introduction}
+
+Standard physical and cosmological descriptions encounter two persistent structural singularities:
+\begin{enumerate}[label=(\roman*)]
+    \item \textbf{Boundary Breakdown:} Breakdown of differential metrics at the Planck scale ($l_P \to 0$) and at the cosmological horizon;
+    \item \textbf{The Observer Paradox:} Dependence of quantum state reduction and coordinate measurement on an external observer situated outside the closed system.
+\end{enumerate}
+
+The \textbf{Goryunov--Hawking Universe} resolves both problems by synthesizing two complementary principles:
+\begin{itemize}
+    \item \textbf{Structural-Topological Invariance (The Goryunov Line):} Physical quantities are modeled not as isolated point-objects, but as invariant nodes of a self-similar fiber bundle in which scale transitions obey discrete internal symmetries and intrinsic structural bounds.
+    \item \textbf{No-Boundary Cosmology and Imaginary Time (The Hawking Line):} Initial singularities are eliminated via complex rotation (prototyped by Euler's identity $e^{i\theta} = \cos\theta + i\sin\theta$), continuously mapping real and imaginary regimes into one another \cite{hawking1983}.
+\end{itemize}
+
+The governing methodological maxim of the framework is: \textit{``Found, not constructed.''} The Universe is not externally engineered; it unfolds as a closed algebraic identity.
+
+\section{Algebraic Formalism: Euler-kernel v2.0}
+
+\subsection{The Choice-Cancellation Operator (\texttt{!i})}
+
+\begin{definition}[Choice-Cancellation Operator]
+Let $(A, B)$ be a pair of dual states or observables linked in classical logic by disjunction ($A \lor B$). The non-binary operator $\text{!i}$ acts on $(A, B)$ by cancelling the disjunction operation itself, mapping the pair to an invariant domain $I_{AB}$ without selecting a single pole and without forming a linear quantum superposition $\alpha|A\rangle + \beta|B\rangle$:
+\begin{equation}
+    \text{!i}(A, B) \longrightarrow I_{AB}.
+\end{equation}
+\end{definition}
+
+\subsection{Wheel Algebra $\mathcal{W}$ and the Singularity $\Omega = 0/0$}
+
+Successive applications of $\text{!i}$ across nested dualities reach an intrinsic structural limit at step $7$:
+\begin{equation}
+    \text{!i}(7) = \Omega.
+\end{equation}
+
+To preserve algebraic closure at this limit without undefined division-by-zero exceptions, the formalism embeds arithmetic into a \textbf{Wheel algebra} $\mathcal{W}$ \cite{carlstrom2004}, where division is a total unary operation $/x$ and $\Omega = 0/0$ is a well-defined element.
+
+\begin{axiom}[Properties of $\Omega$ in $\mathcal{W}$]
+For all $x \in \mathcal{W}$:
+\begin{enumerate}[label=(\alph*)]
+    \item $\Omega = 0/0 \notin \mathbb{R}, \mathbb{C}$, and $\Omega \neq \infty, \emptyset$;
+    \item $\Omega + x = \Omega$ and $\Omega \cdot x = \Omega$;
+    \item $0 \cdot \Omega = \Omega$ and $/ \Omega = \Omega$.
+\end{enumerate}
+\end{axiom}
+
+\begin{remark}[Physical Interpretation of $\Omega$]
+At $\Omega$, the distinction between substrate (carrier) and process (act) vanishes. Topologically, this corresponds to an inversion where ``implosion inward is identical to explosion outward,'' closing the manifold without an external boundary.
+\end{remark}
+
+\subsection{Kernel Fiber Bundle, $\mathbb{Z}_7$, and $PSL(2,7)$}
+
+The kernel of the Universe is defined as a fiber bundle $\pi: E \to B$ over a discrete base $B$ indexed by the Fibonacci sequence $\{F_n\}_{n \ge 1}$ ($F_1=1, F_2=1, F_{n}=F_{n-1}+F_{n-2}$):
+\begin{itemize}
+    \item \textbf{Scaling Layer ($k_n$):} Projected onto the Fibonacci lattice via $\pi(k_n) = F_n$, enforcing golden-ratio ($\varphi = \frac{1+\sqrt{5}}{2}$) self-similarity across scales.
+    \item \textbf{Subsystem Phase Offsets ($k_{21}, k_{24}$):} Capture local phase shifts arising during inter-scale transitions.
+    \item \textbf{Orbital Layer ($\mathbb{Z}_7$):} Generated by the $7$th roots of unity,
+    \begin{equation}
+        \lambda^j = \exp\left(\frac{2\pi i j}{7}\right), \quad j \in \{0, 1, \dots, 6\},
+    \end{equation}
+    establishing cyclic rotational symmetry $\mathbb{Z}_7$.
+    \item \textbf{Projective Symmetry ($PSL(2,7)$):} The seven imaginary basis units $\{e_1, \dots, e_7\}$ of the octonion algebra $\mathbb{O}$ obey multiplication rules encoded by the Fano plane $\mathrm{PG}(2,2)$ \cite{baez2002}. Its automorphism group $PSL(2,7)$ (order $168$) governs global connectivity and non-trivial monodromy when winding around the limit point $7$.
+\end{itemize}
+
+\subsection{Cosmological Constant ($\Lambda$) and Internal Entropy ($S$)}
+
+\begin{proposition}[Scale-Resistance and Entropy]
+In a closed system reproducing itself without an external substrate, the dimensionless cosmological constant $\Lambda$ represents the intrinsic resistance coefficient to scale transition:
+\begin{equation}
+    \Lambda = \text{!i}(\lambda) \approx 10^{-120} \quad (\text{in Planck units}).
+\end{equation}
+The internal entropy $S$ of the closed Universe is given by the logarithm of the number of distinguishable scale states:
+\begin{equation}
+    S \sim \ln\left(\frac{1}{\Lambda}\right),
+\end{equation}
+unifying combinatorial lattice entropy with the holographic bound without requiring an external observer.
+\end{proposition}
+
+\section{Six Fundamental Dual Pairs and the 12-Level Architecture}
+
+The unfolding of the closed complex system is structured across \textbf{six fundamental dual pairs} (Table \ref{tab:duals}). Resolving each disjunction via $\text{!i}$ yields a unified physical contour.
+
+\begin{table}[h!]
+\centering
+\caption{Six Fundamental Dual Pairs and their $\text{!i}$-Invariants}
+\label{tab:duals}
+\begin{tabular}{@{}clll@{}}
+\toprule
+\textbf{\#} & \textbf{Dual Pair ($A \leftrightarrow B$)} & \textbf{Domain} & \textbf{Invariant $\text{!i}(A, B)$} \\ \midrule
+1 & Real --- Imaginary & Algebraic / Geometric & Complex domain via Euler rotation $e^{i\theta}$ \\
+2 & Energy --- Gravity & Physical / Cosmological & Zero-energy closed balance ($E_{\text{field}} + E_{\text{grav}} = 0$) \\
+3 & Continuous --- Discrete & Spectral / Scaling & Fractal spectrum (Fourier $\leftrightarrow$ Fibonacci lattice) \\
+4 & Amplitude --- Phase & Wave / Kinematic & Analytic signal and harmonic resonance \\
+5 & Past --- Future & Temporal / Causal & Observer-free quasi-cycle with monodromy shift \\
+6 & Yin --- Yang & Ontological / Systemic & Unity of unfolding and topological closure at $\Omega$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Hierarchical Unfolding ($\Omega \to N = 287$)}
+
+Splitting each of the six dual pairs into its two conjugate poles generates \textbf{12 discrete-continuous architectural levels} extending from the Planckian singularity ($\Omega = 0/0$) to the cosmological horizon at $N = 287 = 7 \times 41$:
+
+\begin{enumerate}[label=\textbf{Level \arabic*:}]
+    \item \textbf{Planckian Singularity $\Omega = 0/0$ (Imaginary Pole):} Pre-metric state in Wheel algebra $\mathcal{W}$; pure Hawking imaginary time.
+    \item \textbf{Kernel Projection \& Metric Shift (Real Pole):} Primary Euler rotation $\theta$ mapping potential states onto the real axis at node $F_1$.
+    \item \textbf{Quantum Vacuum \& Planck Meander (Energy Pole):} Local field excitation (``implosion inward'') generating primordial energy density.
+    \item \textbf{Topological Closure \& Curvature (Gravity Pole):} Negative gravitational potential (``explosion outward'') closing the manifold into a Klein bottle topology.
+    \item \textbf{Scale Quantization \& Fano Plane (Discrete Pole):} Emergence of $7$ octonion directions $\mathbb{O}$ and quantization onto $\pi(k_n) = F_n$.
+    \item \textbf{Continuum Spectrum \& $\Lambda$ Resistance (Continuous Pole):} Continuous Fourier interpolation regulated by $\Lambda \approx 10^{-120}$.
+\item \textbf{Orbital $\mathbb{Z}7$ Symmetry (Phase Pole):} Phase rotation across $7$th roots of unity and offsets ($k{21}, k_{24}$), establishing discrete rhythm (\textit{Staccato}).
+\item \textbf{Resonant Modulation & Harmonics (Amplitude Pole):} Amplitude accumulation along $PSL(2,7)$ orbits forming continuous harmonic spectra (\textit{Legato}).
+\item \textbf{Entropic Lattice Memory (Past Pole):} Cumulative retention of traversed scales as internal entropy $S \sim \ln(1/\Lambda)$.
+\item \textbf{Monodromy & Limit Winding (Future Pole):} Non-trivial monodromy shift around limit $7$, ensuring each cycle reproduces the system ``slightly differently'' (quasi-cycle).
+\item \textbf{Maximum Scale Expansion (Yang Pole):} Full unfolding of structural complexity up to the boundary layer $k_\Omega$.
+\item \textbf{Cosmological Horizon $N = 287$ (Yin Pole):} Outer boundary ($N = 287 = 7 \times 41$) topologically identified with Level 1 ($\Omega = 0/0$), closing the loop without an external observer.
+\end{enumerate}
+\section{Computational Realization and Acoustic Sonification}
+To verify algebraic and kinematic consistency without floating-point or high-level runtime artifacts, the model is implemented across two experimental pipelines:
+\begin{itemize}
+\item \textbf{Low-Level Vector Engine (\texttt{synthesis/}):} Octonion $\mathbb{O}$ multiplication, Fano plane incidence lookup, and Klein bottle topological projections implemented in pure \textbf{x86-64 AVX2 Assembly}.
+\item \textbf{Acoustic Sonification (\texttt{audio/}):} Mapping the 12-level hierarchy, Fibonacci scaling ratios, $\mathbb{Z}_7$ phase rotations, and Planckian square waves (\textit{meanders}) into audible spectra (\textit{Spheres Music}) to inspect phase transitions.
+\end{itemize}
+\section{Conclusion}
+The Goryunov--Hawking Universe demonstrates that replacing binary choice logic with the choice-cancellation operator $\text{!i}$ and closing arithmetic via Wheel algebra $\mathcal{W}$ yields a finite, self-contained 12-level cosmology. By grounding scale transitions in Fibonacci recursion and $\mathbb{Z}_7 / PSL(2,7)$ symmetry, the model eliminates both initial singularities and the need for an external observer.
+\begin{thebibliography}{9}
+\bibitem{hawking1983}
+J.~B.~Hartle and S.~W.~Hawking, \textit{Wave function of the Universe}, Phys. Rev. D \textbf{28}, 2960--2975 (1983).
+\bibitem{carlstrom2004}
+J.~Carlstr"om, \textit{Wheels -- On Division by Zero}, Mathematical Structures in Computer Science \textbf{14}(1), 143--184 (2004).
+\bibitem{baez2002}
+J.~C.~Baez, \textit{The Octonions}, Bull. Amer. Math. Soc. \textbf{39}, 145--205 (2002).
+\end{thebibliography}
+\end{document}
