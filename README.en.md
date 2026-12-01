@@ -2,7 +2,7 @@
 
 **A unified cosmological, kinematic-energetic, and algebraic model of a closed, scale-free Universe without an external observer.**
 
-> *Dedicated to the memory of my grandfather, Goryunov — a thinker and researcher whose insights into fundamental symmetry, limiting transitions, and the nature of scale laid the conceptual foundation for this model.*
+> *Dedicated to the memory of my grandfather—a mechanic with absolute pitch, who was my pedantic romantic, an archive of meaning.*
 
 ---
 
@@ -131,7 +131,7 @@ cat << 'EOF' > README.en.md
 
 **A unified cosmological, kinematic-energetic, and algebraic model of a closed, scale-free Universe without an external observer.**
 
-> *Dedicated to the memory of my grandfather, Goryunov — a thinker and researcher whose insights into fundamental symmetry, limiting transitions, and the nature of scale laid the conceptual foundation for this model.*
+> *Dedicated to the memory of my grandfather—a mechanic with absolute pitch, who was my pedantic romantic, an archive of meaning.*
 
 ---
 

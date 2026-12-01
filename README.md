@@ -1,5 +1,7 @@
 # Вселенная Горюнова — Хокинга (Euler-kernel v2.0)
 
+
+*Посвящается памяти моего деда, — механика с абсолютным слухом, который был моим педантичным романтиком, архивом смысла.*
 [![Euler-Kernel CI](https://github.com)](https://github.com)
 [![DOI](https://zenodo.org)](https://doi.org)
 
