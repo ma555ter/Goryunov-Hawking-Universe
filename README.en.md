@@ -268,3 +268,19 @@ If you reference this model or codebase in your research, please use the metadat
 License
 
 This project is licensed under the MIT License — see the LICENSE file for details.
+
+## 5. Master Table of Fundamental Constants & Invariants (Macro + Micro)
+
+| Constant / Parameter | Kernel Formula (`Euler-kernel v2.0`) | Numerical Value | Physical / Structural Meaning |
+| :--- | :--- | :--- | :--- |
+| **Wheel Singularity** | $\Omega = 0/0$ (`0x8000000000000000`) | Absorbing Nullity | Indistinguishability of carrier and act (*"implosion as outward collapse"*) |
+| **Unimodular Shift** | $\lvert\det M\rvert = \nabla(+1 \lor -1)$ | $1$ | Phase-volume preservation under scale shift $T: F_n \to F_{n+1}$ |
+| **Orbit & Octonions** | $\mathbb{Z}_7 \; (\iota(7)=\Omega), \quad \dim \mathbb{O}$ | $7$ and $8$ | $7$ imaginary Fano axes; $256$-bit AVX2 register ($8 \times 32$) |
+| **Gear Synchronization** | $k_{21} = F_8, \quad k_{24} = \pi(9), \quad i = \frac{24}{21}$ | $21, \; 24, \; \frac{8}{7}$ | *Staccato* ($21$) & *Legato* ($24$); musical whole tone $8:7$ |
+| **Symmetry & Macro-Cycle** | $G_{168} = \lvert PSL(2,7)\rvert, \quad M_{504} = 3 \times 168$ | $168$ and $504$ | Three fermion generations ($3 \times 168$); base resonance $168\text{ Hz}$ |
+| **Cosmological Horizon** | $N = 12 \times 24 - 1 = 72 \times 4 - 1$ | $287$ | Monodromy shift $\Delta N = -1$ generating the arrow of time |
+| **Cosmological Constant** | $\Lambda \sim F_{287}^{-2} \approx 5 \cdot \varphi^{-574}$ | $\approx 1.44 \times 10^{-120}$ | Dimensionless resistance coefficient to scale transition |
+| **Entropy (Grid / Holographic)** | $S_{\text{grid}} = \ln(1/\Lambda), \quad S_{\text{holo}} = 1/\Lambda$ | $274.6\text{ nat} \; / \; 6.9 \times 10^{119}$ | Combinatorial grid memory & Bekenstein-Hawking holographic bound |
+| **Fine-Structure Constant** | $\alpha^{-1} = 137 + \frac{6}{168} + \frac{1}{504 \times 7}$ | $137.0359977$ | Matches CODATA ($137.0359992$) to $1.1 \times 10^{-8}$ relative precision |
+| **Weinberg Angle** | $\sin^2\theta_W = \frac{F_4}{F_7}\left(1 + \frac{1}{504}\right) = \frac{3}{13}\cdot\frac{505}{504}$ | $0.231227$ | Matches CODATA ($0.23122$) to $3 \times 10^{-5}$ relative precision |
+
