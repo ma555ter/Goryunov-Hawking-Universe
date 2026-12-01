@@ -8,6 +8,9 @@
 
 **[Download PDF Preprint (paper/euler_kernel_universe_en.pdf)](paper/euler_kernel_universe_en.pdf)**
 
+
+![Unified 504-Tick Contour](synthesis/contour_504.svg)
+
 ## Abstract
 
 This repository presents a formalized framework for a closed, self-consistent, scale-free Universe that operates without requiring an external observer or an extrinsic coordinate reference frame. Unlike classical and quantum cosmological models anchored in binary choice logic, the proposed formalism is built upon the **non-binary choice-cancellation operator `!i`**, an extended **Wheel algebra $\mathcal{W}$** incorporating the singular element $\Omega = 0/0$, and a **discrete-continuous fiber bundle over a Fibonacci scaling lattice**. 
