@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Goryunov-Hawking Universe (Euler-kernel v2.0)</title>
+<title>Goryunov-Hawking Universe (Euler-kernel v2.1)</title>
 <style>
   body { background: #0d1117; color: #c9d1d9; font-family: monospace; display: flex; flex-direction: column; align-items: center; padding: 18px; margin: 0; }
   h1 { color: #58a6ff; margin: 5px 0; font-size: 1.5em; }
@@ -32,7 +32,7 @@
 </style>
 </head>
 <body>
-  <h1>Goryunov-Hawking Universe (Euler-kernel v2.0)</h1>
+  <h1>Goryunov-Hawking Universe (Euler-kernel v2.1)</h1>
   <div>Closed Scale-Free Dynamical System | Live Z<sub>7</sub> Orbit &amp; PSL(2,7) Gear Kinematics</div>
   <div class="dedication">Dedicated to the memory of my grandfather, Goryunov — whose insights into fundamental symmetry, limiting transitions, and the nature of scale laid the foundation for this model.</div>
   <div class="links">
@@ -40,6 +40,8 @@
     <a href="core/euler_kernel_x86_64.asm" target="_blank">x86-64 Processor (.asm)</a>
     <a href="https://doi.org" target="_blank">DOI: 10.5281/zenodo.24691419</a>
     <a href="https://orcid.org" target="_blank">ORCID</a>
+        <a href="synthesis/contour_504.svg" target="_blank">504-Tick SVG</a>
+    <a href="audio/spheres_504.py" target="_blank">504 Audio Synth</a>
     <a href="README.md" target="_blank">RU Docs</a>
   </div>
   <div class="tabs">
@@ -74,6 +76,15 @@
     <div class="hw-box">
       <b>x86-64 Hardware Kernel (<code>core/euler_kernel_x86_64.asm</code> &amp; <code>core/op_i.asm</code>):</b>
       64-byte L1 cache-line state vector (<code>kernel_state</code>), sign-bit Wheel absorption (<code>OMEGA_FLAG = 0x8000000000000000</code>), and branchless choice-cancellation gate (<code>neg/xor/sub</code> without <code>jmp</code>) executing <code>MACRO_M504</code> ticks.
+    </div>
+    <div class="hw-box" style="margin-top:10px;">
+      <b>Unified 504-Tick Contour &amp; Macro-Micro Invariants (<code>M_504 = 21&times;24 = 3&times;168 = 7&times;72</code>):</b><br>
+      &bull; <b>Cosmological Horizon (N = 287):</b> &Lambda; &sim; F<sub>287</sub><sup>-2</sup> &approx; 1.44 &times; 10<sup>-120</sup> &nbsp;|&nbsp; S<sub>grid</sub> = 274.6 nat &nbsp;|&nbsp; S<sub>holo</sub> &approx; 6.9 &times; 10<sup>119</sup><br>
+      &bull; <b>Fine-Structure Constant:</b> &alpha;<sup>-1</sup> = 137 + 6/168 + 1/(504&times;7) = <b>137.0359977</b> (CODATA: 137.0359992)<br>
+      &bull; <b>Weinberg Angle &amp; Generations:</b> sin<sup>2</sup>&theta;<sub>W</sub> = (3/13)&times;(505/504) = <b>0.231227</b> &nbsp;|&nbsp; 3 Fermion Generations (3 &times; |PSL(2,7)|)
+    </div>
+    <div style="margin-top:10px; text-align:center;">
+      <img src="synthesis/contour_504.svg" alt="Unified 504-Tick Contour" style="max-width:100%; border-radius:6px; border:1px solid #30363d;">
     </div>
   </div>
 <script>
