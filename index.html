@@ -18,11 +18,30 @@
   .card { background: #161b22; border: 1px solid #30363d; padding: 10px 12px; border-radius: 6px; }
   .val { color: #79c0ff; font-size: 1.05em; font-weight: bold; margin-top: 4px; }
   .omega { color: #ff7b72; }
+  .dedication { color: #8b949e; font-style: italic; font-size: 0.88em; max-width: 660px; text-align: center; margin: 6px 0 8px 0; line-height: 1.4; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 6px 0 10px 0; }
+  .links a { background: #21262d; color: #58a6ff; text-decoration: none; border: 1px solid #30363d; padding: 5px 12px; border-radius: 6px; font-size: 0.85em; }
+  .links a:hover { border-color: #58a6ff; background: #161b22; }
+  .arch { width: 660px; margin-top: 16px; background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 14px 16px; box-sizing: border-box; }
+  .arch h2 { color: #58a6ff; font-size: 1.05em; margin: 0 0 10px 0; border-bottom: 1px solid #30363d; padding-bottom: 6px; }
+  .dual-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 0.84em; }
+  .dual-item { background: #0d1117; border: 1px solid #30363d; padding: 8px 10px; border-radius: 6px; }
+  .dual-item b { color: #79c0ff; }
+  .hw-box { margin-top: 10px; background: #0d1117; border: 1px solid #30363d; padding: 8px 10px; border-radius: 6px; font-size: 0.82em; color: #8b949e; line-height: 1.45; }
+  .hw-box code { color: #ffa657; }
 </style>
 </head>
 <body>
   <h1>Goryunov-Hawking Universe (Euler-kernel v2.0)</h1>
   <div>Closed Scale-Free Dynamical System | Live Z<sub>7</sub> Orbit &amp; PSL(2,7) Gear Kinematics</div>
+  <div class="dedication">Dedicated to the memory of my grandfather, Goryunov — whose insights into fundamental symmetry, limiting transitions, and the nature of scale laid the foundation for this model.</div>
+  <div class="links">
+    <a href="paper/euler_kernel_universe_en.pdf" target="_blank">PDF Preprint</a>
+    <a href="core/euler_kernel_x86_64.asm" target="_blank">x86-64 Processor (.asm)</a>
+    <a href="https://doi.org" target="_blank">DOI: 10.5281/zenodo.24691419</a>
+    <a href="https://orcid.org" target="_blank">ORCID</a>
+    <a href="README.md" target="_blank">RU Docs</a>
+  </div>
   <div class="tabs">
     <button class="tab active" id="tabSpiral">1. Z<sub>7</sub> Spiral &amp; Horizon (&Omega;)</button>
     <button class="tab" id="tabGears">2. Gears z=21 / z=24 (Sync 168)</button>
@@ -41,6 +60,21 @@
     <div class="card"><div>Active Resonance</div><div class="val" id="resVal">-</div></div>
     <div class="card"><div>Gear Sync / Phase</div><div class="val" id="phaseVal">-</div></div>
     <div class="card"><div>Singularity Gate</div><div class="val omega">&iota;(7) = &Omega; (0/0)</div></div>
+  </div>
+  <div class="arch">
+    <h2>Six Fundamental Dual Pairs &rarr; 12-Level Architecture (&Omega; &rarr; N = 287)</h2>
+    <div class="dual-grid">
+      <div class="dual-item"><b>1. Real &harr; Imaginary</b><br>L1: &Omega; = 0/0 (Imaginary) &bull; L2: Euler Projection F<sub>1</sub> (Real)</div>
+      <div class="dual-item"><b>2. Energy &harr; Gravity</b><br>L3: Planck Meander (Energy) &bull; L4: Klein Closure (Gravity)</div>
+      <div class="dual-item"><b>3. Continuous &harr; Discrete</b><br>L5: Fano Plane &amp; F<sub>n</sub> (Disc.) &bull; L6: Continuum &amp; &Lambda; (Cont.)</div>
+      <div class="dual-item"><b>4. Amplitude &harr; Phase</b><br>L7: Z<sub>7</sub> Staccato (Phase) &bull; L8: PSL(2,7) Legato (Amp.)</div>
+      <div class="dual-item"><b>5. Past &harr; Future</b><br>L9: Entropy S<sub>grid</sub> (Past) &bull; L10: Monodromy Shift (Future)</div>
+      <div class="dual-item"><b>6. Yin &harr; Yang</b><br>L11: Max Expansion (Yang) &bull; L12: Horizon N = 287 (Yin)</div>
+    </div>
+    <div class="hw-box">
+      <b>x86-64 Hardware Kernel (<code>core/euler_kernel_x86_64.asm</code> &amp; <code>core/op_i.asm</code>):</b>
+      64-byte L1 cache-line state vector (<code>kernel_state</code>), sign-bit Wheel absorption (<code>OMEGA_FLAG = 0x8000000000000000</code>), and branchless choice-cancellation gate (<code>neg/xor/sub</code> without <code>jmp</code>) executing <code>MACRO_M504</code> ticks.
+    </div>
   </div>
 <script>
 var canvas = document.getElementById("canvas");
