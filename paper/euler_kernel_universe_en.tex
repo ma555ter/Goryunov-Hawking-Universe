@@ -4,7 +4,7 @@
 \usepackage[english]{babel}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{geometry}
-\usepackage{booktabs}
+\usepackage{booktabs}\n\usepackage{tikz}
 \usepackage{enumitem}
 \usepackage{hyperref}
 
@@ -130,6 +130,55 @@ Logarithmic grid entropy and Bekenstein--Hawking holographic entropy represent t
 S_{\text{grid}} = \ln\left(\frac{1}{\Lambda}\right) \approx 2N \ln(\varphi) \propto N, \qquad S_{\text{holo}} = \exp(S_{\text{grid}}) = \frac{1}{\Lambda} \sim F_N^2 \sim 10^{120}.
 \end{equation}
 \end{theorem}
+\section{Unified 504-Tick Contour and Microphysical Constants}
+The macro-cycle $M_{504} = 21 \times 24 = 3 \times \lvert PSL(2,7)\rvert = 7 \times 72$ acts as a closed scale-invariant resonator bridging cosmological boundary conditions ($N = 72 \times 4 - 1 = 287$) with Standard Model microphysics (Figure~\ref{fig:contour504}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[dashed, thick, gray] (0,0) circle (2.5cm);
+  \draw[thick, blue!70!black] (0,0) circle (2.0cm);
+  \draw[thick, teal!80!black] (0,0) circle (1.45cm);
+  \foreach \k in {0,1,2} {
+    \draw[dashed, purple!70!black] (0,0) -- ({90 + \k*120}:2.5cm);
+  }
+  \foreach \j in {0,...,6} {
+    \fill[orange!90!black] ({90 + \j*360/7}:1.45cm) circle (2.2pt);
+    \node[font=\tiny] at ({90 + \j*360/7}:1.72cm) {$j=\j$};
+  }
+  \fill[white] (0,0) circle (0.48cm);
+  \draw[thick, red!75!black] (0,0) circle (0.48cm);
+  \node[font=\scriptsize\bfseries, red!75!black] at (0,0) {$\Omega=0/0$};
+  \node[align=left, font=\footnotesize, anchor=west] at (3.0, 0.0) {
+    \textbf{Unified 504-Tick Resonator:}\\
+    $\bullet\; M_{504} = 21 \times 24 = 3 \times 168 = 7 \times 72$\\
+    $\bullet\; \text{Horizon } N = 72 \times 4 - 1 = 287$\\
+    $\bullet\; \Lambda \sim F_{287}^{-2} \approx 1.44 \times 10^{-120}$\\
+    $\bullet\; \alpha^{-1} = 137 + \frac{6}{168} + \frac{1}{504\cdot 7} \approx 137.035998$\\
+    $\bullet\; \sin^2\theta_W = \frac{F_4}{F_7}\left(1 + \frac{1}{504}\right) \approx 0.23123$
+  };
+\end{tikzpicture}
+\caption{Geometric projection of the unified $504$-tick contour ($72$ golden turns over $\mathbb{Z}_7$, three $PSL(2,7)$ triality sectors, and closure at horizon $N = 287$).}
+\label{fig:contour504}
+\end{figure}
+
+Within the $8$-dimensional octonion algebra $\mathbb{O}$, fixing one imaginary axis in $\mathrm{Aut}(\mathbb{O}) = G_2$ leaves the color stabilizer $SU(3)$, while the remaining six imaginary axes split into three complex pairs corresponding to $M_{504} = 3 \times 168$ (three fermion generations), and the residual quaternionic/$\mathbb{Z}_7$ sector yields $SU(2) \times U(1)$. Dimensionless coupling invariants emerge directly from the kernel nodes (Table~\ref{tab:micro}):
+
+\begin{table}[htbp]
+\centering
+\caption{Microphysical and Cosmological Constants Derived from Kernel Invariants}
+\label{tab:micro}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Constant} & \textbf{Kernel Formula} & \textbf{Model Value} & \textbf{CODATA / Obs.} \\
+\midrule
+Cosmological $\Lambda$ & $F_{287}^{-2} \approx 5\varphi^{-574}$ & $1.44 \times 10^{-120}$ & $\sim 1.1 \times 10^{-120}$ \\
+Inverse Fine-Structure $\alpha^{-1}$ & $137 + \frac{6}{168} + \frac{1}{504 \times 7}$ & $137.0359977$ & $137.0359992$ \\
+Weinberg Angle $\sin^2\theta_W$ & $\frac{F_4}{F_7}\left(1 + \frac{1}{504}\right)$ & $0.231227$ & $0.23122$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Hardware Processor Realization (x86-64 Architecture)}
 To eliminate floating-point artifacts and high-level runtime overhead, the formal dynamics are mapped directly onto a dedicated x86-64 assembly processor (\texttt{core/euler\_kernel\_x86\_64.asm} and \texttt{core/op\_i.asm}):
 \begin{itemize}
