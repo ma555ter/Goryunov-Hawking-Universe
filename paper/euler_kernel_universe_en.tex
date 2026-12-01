@@ -130,6 +130,14 @@ Logarithmic grid entropy and Bekenstein--Hawking holographic entropy represent t
 S_{\text{grid}} = \ln\left(\frac{1}{\Lambda}\right) \approx 2N \ln(\varphi) \propto N, \qquad S_{\text{holo}} = \exp(S_{\text{grid}}) = \frac{1}{\Lambda} \sim F_N^2 \sim 10^{120}.
 \end{equation}
 \end{theorem}
+\section{Hardware Processor Realization (x86-64 Architecture)}
+To eliminate floating-point artifacts and high-level runtime overhead, the formal dynamics are mapped directly onto a dedicated x86-64 assembly processor (\texttt{core/euler\_kernel\_x86\_64.asm} and \texttt{core/op\_i.asm}):
+\begin{itemize}
+    \item \textbf{64-Byte Cache-Line State Vector (\texttt{kernel\_state}):} The entire cosmological state fits inside a single L1 CPU cache line ($8 \times 64$-bit registers: phase $j \in \mathbb{Z}_7$, scale index $n$, Fibonacci pair $(F_{n-1}, F_n)$, total acts, singularity register \texttt{omega\_reg}, and resonance flags \texttt{FLAG\_K21}, \texttt{FLAG\_K24}, \texttt{FLAG\_G168}, \texttt{FLAG\_M504}), executing a full macro-cycle of $M_{504} = 504$ ticks directly in registers.
+    \item \textbf{Hardware Wheel Absorption (\texttt{OMEGA\_FLAG}):} Reaching the limit $j = 7$ sets the sign-bit mask $\texttt{0x8000000000000000}$, triggering an atomic phase reset and covariant Fibonacci shift $T: F_n \to F_{n+1}$.
+    \item \textbf{Branchless Choice-Cancellation Gate (\texttt{op\_i}):} The operator $\nabla$ is realized via branchless bitwise arithmetic (\texttt{neg}/\texttt{xor}/\texttt{sub} on \texttt{entropy\_arrow}), switching phase parity without conditional jump instructions (\texttt{jmp})---mirroring the absence of an external observer at the silicon pipeline level.
+\end{itemize}
+
 \section{Computational Verification}
 The formal model is implemented and verified via continuous integration across a six-repository architecture (\texttt{Goryunov-Hawking-Universe}, \texttt{Mechanics}, \texttt{Thermodynamics}, \texttt{mc2-hv}, \texttt{Information}, and \texttt{Philosophy}) unified by a 12-level branch topology, x86-64 AVX2 assembly vector engines, and acoustic sonification (\textit{Spheres Music !i Planck Meander}).
 \end{document}
