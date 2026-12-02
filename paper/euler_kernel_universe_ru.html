@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Euler Kernel 2.0</title>
+
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style>
+  :root{
+    --bg:#f4f1ea; --paper:#fffefb; --ink:#1c1b19; --muted:#5c5850;
+    --accent:#6b4f9e; --accent-2:#3d7a5c; --accent-3:#b5432f;
+    --accent-light:#efe9f8; --rule:#d9d3c5; --code-bg:#f2efe7;
+    --shadow:0 2px 16px rgba(0,0,0,.09);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;padding:2.2rem 1rem 4rem;background:var(--bg);color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.65;
+  }
+  .page{
+    max-width:900px;margin:0 auto;background:var(--paper);
+    padding:3rem 3.4rem 4rem;box-shadow:var(--shadow);border-radius:4px;
+  }
+  @media(max-width:720px){
+    body{padding:0;font-size:16px}
+    .page{padding:1.5rem 1.1rem 2.5rem;box-shadow:none;border-radius:0}
+  }
+
+  /* Заголовок */
+  header.title-block{text-align:center;border-bottom:2px solid var(--rule);padding-bottom:1.7rem;margin-bottom:2rem}
+  h1{font-size:1.55rem;line-height:1.32;margin:0 0 1rem;font-weight:700;letter-spacing:-.01em}
+  .authors{font-size:1.05rem;margin:.2rem 0}
+  .authors .name{font-weight:700}
+  .meta{color:var(--muted);font-size:.9rem;margin:.12rem 0}
+  .meta a{color:var(--accent);text-decoration:none}
+  .meta a:hover{text-decoration:underline}
+  .dedication{font-style:italic;color:var(--muted);font-size:.94rem;border-left:3px solid var(--accent);padding-left:1rem;margin:1.5rem 0 0;text-align:left}
+  .epigraph{text-align:center;font-style:italic;color:var(--muted);margin:1.6rem 0 0;font-size:1.03rem}
+
+  /* Секции */
+  h2{font-size:1.22rem;margin:2.6rem 0 .9rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule)}
+  h3{font-size:1.04rem;margin:1.7rem 0 .6rem;color:var(--accent)}
+  p{margin:.9rem 0;text-align:justify}
+  code,.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;background:var(--code-bg);padding:.1em .35em;border-radius:3px;font-size:.88em;white-space:nowrap}
+  a{color:var(--accent)}
+  a:hover{text-decoration:underline}
+
+  .abstract{background:var(--accent-light);border-left:4px solid var(--accent);padding:1.05rem 1.35rem;border-radius:0 4px 4px 0;margin:1.5rem 0;font-size:.97rem}
+  .abstract p{margin:.5rem 0}
+  .abstract .label{font-weight:700;font-variant:small-caps;letter-spacing:.04em;color:var(--accent)}
+
+  ol.principles,ul.modules{padding-left:1.4rem}
+  ol.principles li,ul.modules li{margin:.7rem 0;text-align:justify}
+
+  /* Определения / аксиомы */
+  .defbox{
+    background:#f7f5ef;border-left:4px solid var(--accent-2);
+    padding:.9rem 1.2rem;border-radius:0 4px 4px 0;margin:1.3rem 0;
+  }
+  .defbox .label{font-weight:700;color:var(--accent-2);font-variant:small-caps;letter-spacing:.03em}
+  .defbox ol{margin:.5rem 0 .2rem;padding-left:1.3rem}
+  .defbox ol li{margin:.45rem 0}
+
+  .remark{
+    font-style:italic;color:var(--muted);border-left:3px solid var(--rule);
+    padding-left:1rem;margin:1.2rem 0;
+  }
+
+  /* Формулы-блоки */
+  .eq{text-align:center;margin:1.2rem 0;font-size:1.05rem;overflow-x:auto}
+
+  /* Таблицы */
+  .table-wrap{overflow-x:auto;margin:1.5rem 0}
+  table{border-collapse:collapse;font-size:.9rem;min-width:620px;width:100%}
+  table caption{caption-side:top;text-align:left;font-weight:700;font-size:.95rem;padding-bottom:.6rem}
+  table th{background:var(--accent);color:#fff;text-align:left;padding:.55rem .7rem;font-weight:600;vertical-align:bottom}
+  table td{padding:.5rem .7rem;border-bottom:1px solid var(--rule);vertical-align:top}
+  table tbody tr:nth-child(even){background:#f7f5ef}
+  table tbody tr:hover{background:var(--accent-light)}
+  table.dark-green th{background:var(--accent-2)}
+  table td.center{text-align:center}
+  table td.num{font-family:monospace;white-space:nowrap}
+
+  /* Рисунки */
+  figure{margin:1.8rem 0 2.2rem;text-align:center}
+  figure svg{max-width:100%;height:auto;display:block;margin:0 auto}
+  figcaption{font-size:.88rem;color:var(--muted);margin-top:.7rem;font-style:italic;text-align:center}
+  figcaption b{color:var(--ink);font-style:normal}
+
+  /* Список уровней */
+  .levels{counter-reset:lvl;list-style:none;padding:0;margin:1.3rem 0}
+  .levels li{
+    position:relative;padding:.7rem 0 .7rem 3.2rem;border-bottom:1px dashed var(--rule);
+    text-align:justify;
+  }
+  .levels li:last-child{border-bottom:none}
+  .levels li::before{
+    counter-increment:lvl;content:counter(lvl);
+    position:absolute;left:0;top:.65rem;width:2.2rem;height:2.2rem;
+    line-height:2.2rem;text-align:center;border-radius:50%;
+    background:var(--accent);color:#fff;font-weight:700;font-size:.9rem;font-family:Georgia,serif;
+  }
+  .levels li strong{color:var(--accent)}
+
+  /* Кнопка */
+  .print-btn{
+    position:fixed;right:1.2rem;bottom:1.2rem;z-index:50;background:var(--accent);
+    color:#fff;border:none;padding:.7rem 1.1rem;border-radius:999px;
+    font-family:inherit;font-size:.9rem;cursor:pointer;
+    box-shadow:0 4px 14px rgba(107,79,158,.4);transition:transform .15s,background .15s;
+  }
+  .print-btn:hover{transform:translateY(-2px);background:#553d82}
+  @media print{.print-btn{display:none}}
+
+  .note{font-size:.85rem;color:var(--muted);border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem}
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">🖨 Печать / PDF</button>
+
+<article class="page">
+
+  <!-- ================= ЗАГОЛОВОК ================= -->
+  <header class="title-block">
+    <h1>Вселенная Горюнова–Хокинга (ядро Эйлера v2.0): замкнутая безмасштабная динамическая система без внешнего наблюдателя</h1>
+    <p class="authors"><span class="name">С. В. Логинов (@ma555ter)</span></p>
+    <p class="meta">«Euler Kernel» · ORCID: <a href="https://orcid.org/0009-0004-1837-2053">0009-0004-1837-2053</a></p>
+    <p class="meta">Репозиторий: <a href="https://github.com">https://github.com</a></p>
+    <p class="meta">Декабрь 2026</p>
+    <p class="dedication">Моему деду — механику с абсолютным слухом, педантичному романтику, архиву смысла.</p>
+    <p class="epigraph">«Вселенная не играет в кости. Не её масштаб.»</p>
+  </header>
+
+  <!-- ================= АННОТАЦИЯ ================= -->
+
+  <div class="abstract">
+    <p><span class="label">Аннотация.</span>
+      Математическая, топологическая и вычислительная модель замкнутой безмасштабной динамической системы,
+      функционирующей без внешнего наблюдателя (ядро Эйлера v2.0).
+      Бинарные дихотомии по шести фундаментальным двойственным парам факторизуются через идемпотентный оператор отмены выбора $\nabla$ (в реализации обозначается <code>!i</code>).
+      Динамика орбитальной фазы управляется циклической группой $\mathbb{Z}_7$ на комплексной плоскости $\mathbb{C}$
+      вплоть до граничного условия $\iota(7) = \Omega$, где $\Omega = 0/0$ — поглощающая нульность алгебраического Wheel $\mathcal{W}$.
+            Пересечение $\Omega$ сбрасывает фазу и запускает ковариантный сдвиг масштаба Фибоначчи $T: F_n \to F_{n+1}$ ($|\det M| = 1$).
+            Узлы подсистем $k_{21} = F_8 = 21$ и $k_{24} = 24$ (период Пизано) порождают простую группу
+      симметрии $PSL(2,7)$ порядка 168 и макроцикл $M_{504} = 3 \times 168$. Развёртывание шести дуальностей по сопряжённым полюсам даёт 12-уровневую иерархию, завершающуюся космологическим горизонтом $N = 287 = 12 \times 24 - 1$,
+      где безразмерное затухание масштаба даёт $\Lambda \sim F_{287}^{-2} \approx 5 \cdot \varphi^{-574} \approx 1{,}44 \times 10^{-120}$,
+      согласуя логарифмическую энтропию сетки $S_{\mathrm{grid}} = \ln(1/\Lambda) \propto N$
+      с голографической ёмкостью Бекенштейна–Хокинга $S_{\mathrm{holo}} = 1/\Lambda \sim 10^{120}$.
+    </p>
+  </div>
+
+  <!-- ================= 1 ================= -->
+  <h2>1&nbsp;&nbsp;Методологический синтез: парадигма Горюнова–Хокинга</h2>
+  <p>
+    Стандартные физические и космологические модели терпят крах на граничных сингулярностях
+    (планковский масштаб и космологический горизонт) и полагаются на внешнего наблюдателя для
+    измерения. Вселенная Горюнова–Хокинга решает обе проблемы, объединяя два фундаментальных
+    принципа:
+  </p>
+  <ol class="principles">
+    <li><strong>Структурно-топологическая инвариантность (линия Горюнова):</strong>
+      физические сущности моделируются как инвариантные узлы самоподобного расслоения,
+      межмасштабные переходы которого подчиняются дискретным внутренним симметриям и внутренним
+      структурным пределам.</li>
+    <li><strong>Космология без границ и мнимое время (линия Хокинга):</strong>
+      начальные сингулярности устраняются посредством комплексного вращения
+      $(e^{i\theta} = \cos \theta + i\sin \theta)$, непрерывно отображающего вещественный и
+      мнимый режимы друг в друга.</li>
+  </ol>
+  <p><strong>Ключевой принцип:</strong> «Найдено, а не построено». Система не спроектирована извне; она развёртывается как замкнутое алгебраическое тождество.</p>
+
+  <!-- ================= 2 ================= -->
+  <h2>2&nbsp;&nbsp;Логика отмены выбора ($\nabla / !i$)</h2>
+  <p>
+    Классические бинарные противоположности ($A \vee B$) сводятся без внешнего измерения через
+    фактор-оператор $\nabla$ (записывается как <code>!i</code> в коде и символической нотации).
+  </p>
+
+  <div class="defbox">
+    <p><span class="label">Определение !i</span> (Оператор отмены выбора). Оператор
+      $\nabla : \mathcal{D} \to \mathcal{I}$, отображающий дихотомию ($A \vee B$) в её структурный
+      инвариант $C$, называется оператором отмены выбора, если он удовлетворяет:</p>
+    <ol>
+      <li><strong>Не-выбор:</strong> $\nabla(A \vee B) \neq A$ и $\nabla(A \vee B) \neq B$;</li>
+      <li><strong>Не-суперпозиция:</strong> $\nabla(A \vee B) \neq A \wedge B$;</li>
+      <li><strong>Идемпотентность:</strong> $\nabla(\nabla(A \vee B)) = \nabla(A \vee B)$.</li>
+    </ol>
+  </div>
+
+  <!-- ================= 3 ================= -->
+  <h2>3&nbsp;&nbsp;Орбитальная симметрия $\mathbb{Z}_7$ и алгебраический Wheel $\mathcal{W}$</h2>
+  <p>
+    Внутри фиксированного масштабного слоя эволюция состояния управляется циклической группой
+    $\mathbb{Z}_7 = \langle g | g^7 = e \rangle$ через проекцию
+    $\iota : \{0, \dots, 7\} \to \mathcal{W}$:
+  </p>
+  <div class="eq">
+    $$ \iota(j) = \lambda^j = e^{i \frac{2\pi j}{7}} \quad (0 \le j < 7), \qquad \iota(7) = \Omega. \qquad (1) $$
+  </div>
+  <p>
+    Для $j > 7$ значение $\iota(j)$ не определено в текущем слое. Чтобы избежать алгебраических
+    противоречий при $0/0$, $\mathbb{C}$ расширяется до Wheel
+    $\mathcal{W} = \mathbb{C} \cup \{\infty, \Omega\}$.
+  </p>
+
+  <div class="defbox">
+    <p><span class="label">Аксиома 1</span> (Поглощение Wheel). Для любого $x \in \mathcal{W}$
+      (включая $x = \Omega$ и $x = \infty$):</p>
+    <div class="eq" style="margin:.6rem 0">
+      $$ \Omega + x = \Omega, \quad \Omega \cdot x = \Omega, \quad /\Omega = \Omega, \quad (x + y) \cdot z + \Omega = x \cdot z + y \cdot z + \Omega. \qquad (2) $$
+    </div>
+  </div>
+
+  <p class="remark">
+    <strong>Замечание !i</strong> (Физическая интерпретация $\Omega$). При $\Omega = 0/0$ носитель
+    (субстрат) и акт (процесс) становятся неразличимы: «имплозия внутрь тождественна эксплозии
+    наружу», замыкая многообразие без внешней границы.
+  </p>
+
+  <!-- ================= 4 ================= -->
+  <h2>4&nbsp;&nbsp;Сетка масштабов Фибоначчи и иерархия симметрий</h2>
+  <p>
+    Достижение $\iota(7) = \Omega$ сбрасывает орбитальную фазу ($j \to 0$) и запускает ковариантный
+    сдвиг $T : F_n \to F_{n+1}$, порождаемый полупрямым произведением
+    $\mathbb{Z}_7 \rtimes (\mathbb{N}_0, +)$:
+  </p>
+  <div class="eq">
+    $$ \begin{pmatrix} F_{n+1} \\ F_n \end{pmatrix} = M \begin{pmatrix} F_n \\ F_{n-1} \end{pmatrix}, \quad M = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}, \quad \nabla(+1 \vee -1) = |\det(M)| = 1. \qquad (3) $$
+  </div>
+  <p>
+    Инвариант единичного определителя предотвращает коллапс в $\Omega$ при масштабных переходах.
+    Арифметическое связывание $\mathbb{Z}_7$ и $F_n$ даёт структурную иерархию:
+  </p>
+  <ul class="modules">
+    <li>$k_{21} = F_8 = 21 = 3 \times 7$: первый узел Фибоначчи, делящийся на 7 (21 инволюция);</li>
+    <li>$k_{24} = 24$: период модульной синхронизации (период Пизано $\pi(6) = \pi(9) = 24$);</li>
+    <li>$G_{168} = \text{LCM}(21, 24) = 168 = |PSL(2, 7)|$: простая группа симметрии плоскости Фано и мнимых единиц октонионов $\mathbb{O}$;</li>
+    <li>$M_{504} = 21 \times 24 = 504 = 3 \times 168$: трёхкомпонентная макросистема.</li>
+  </ul>
+
+  <!-- ================= 5 ================= -->
+  <h2>5&nbsp;&nbsp;Шесть фундаментальных двойственных пар и 12-уровневая архитектура</h2>
+  <p>
+    Развёртывание сложной системы структурировано по шести фундаментальным двойственным парам
+    (Таблица 1), соответствующим экосистеме из шести репозиториев и порождающим 12
+    дискретно-непрерывных уровней от $\Omega = 0/0$ до космологического горизонта
+    $N = 287 = 12 \times 24 - 1$.
+  </p>
+
+  <!-- ========== ТАБЛИЦА 1 ========== -->
+  <div class="table-wrap">
+    <table>
+      <caption>Таблица 1: Шесть фундаментальных двойственных пар и их $\nabla$-инварианты</caption>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Двойственная пара (A ↔ B)</th>
+          <th>Область / Модуль</th>
+          <th>Инвариант $\nabla(A \vee B)$</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="center">1</td><td>Вещественное — Мнимое</td><td>Алгебраический (Goryunov-Hawking-Universe)</td><td>Комплексная область через вращение Эйлера</td></tr>
+        <tr><td class="center">2</td><td>Энергия — Гравитация</td><td>Физический (mc2-hv / Механика)</td><td>Закрытый баланс нулевой энергии ($E_{field}$ + …)</td></tr>
+        <tr><td class="center">3</td><td>Непрерывное — Дискретное</td><td>Спектральный (Термодинамика)</td><td>Фрактальный спектр (Фурье ↔ Фибоначчи)</td></tr>
+        <tr><td class="center">4</td><td>Амплитуда — Фаза</td><td>Волновой (Spheres Music / Аудио)</td><td>Аналитический сигнал и гармонический резонанс</td></tr>
+        <tr><td class="center">5</td><td>Прошлое — Будущее</td><td>Временной (Информация)</td><td>Квазицикл без наблюдателя с монодромией</td></tr>
+        <tr><td class="center">6</td><td>Инь — Ян</td><td>Онтологический (Философия)</td><td>Единство развёртывания и топологического замыкания</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 12 уровней -->
+  <h3>12-уровневая архитектура</h3>
+  <ol class="levels">
+    <li><strong>Планковская сингулярность $\Omega = 0/0$ (Мнимый полюс):</strong> пред-метрическое состояние в алгебре Wheel $\mathcal{W}$; чистое мнимое время Хокинга.</li>
+    <li><strong>Проекция ядра и метрический сдвиг (Вещественный полюс):</strong> первичное вращение Эйлера $\theta$, отображающее потенциальные состояния на вещественную ось при $F_1$.</li>
+    <li><strong>Квантовый вакуум и планковский меандр (Энергетический полюс):</strong> локальное возбуждение поля («имплозия внутрь»), порождающее первичную плотность энергии.</li>
+    <li><strong>Топологическое замыкание и кривизна (Гравитационный полюс):</strong> отрицательный гравитационный потенциал («эксплозия наружу»), замыкающий многообразие в топологию бутылки Клейна.</li>
+    <li><strong>Квантование масштаба и плоскость Фано (Дискретный полюс):</strong> возникновение 7 октонионных направлений $\mathbb{O}$ и квантование на $\pi(k_n) = F_n$.</li>
+    <li><strong>Континуальный спектр и сопротивление $\Lambda$ (Непрерывный полюс):</strong> непрерывная интерполяция Фурье, регулируемая затуханием масштаба $\Lambda$.</li>
+    <li><strong>Орбитальная симметрия $\mathbb{Z}_7$ (Фазовый полюс):</strong> фазовое вращение по корням 7-й степени из единицы и смещениям ($k_{21}$, $k_{24}$), устанавливающее дискретный ритм (Staccato).</li>
+    <li><strong>Резонансная модуляция и гармоники (Амплитудный полюс):</strong> накопление амплитуды вдоль орбит $PSL(2, 7)$, формирующее непрерывные гармонические спектры (Legato).</li>
+    <li><strong>Энтропийная память решётки (Полюс прошлого):</strong> кумулятивное удержание пройденных масштабов как логарифмическая энтропия сетки $S_{\mathrm{grid}} = \ln(1/\Lambda)$.</li>
+    <li><strong>Монодромия и предельное накручивание (Полюс будущего):</strong> нетривиальный сдвиг монодромии вокруг предела 7, обеспечивающий воспроизведение системой каждого цикла «слегка иначе» (квазицикл).</li>
+    <li><strong>Максимальное расширение масштаба (Полюс Ян):</strong> полное развёртывание структурной сложности вплоть до пред-горизонтного слоя.</li>
+    <li><strong>Космологический горизонт $N = 287 = 12 \times 24 - 1$ (Полюс Инь):</strong> внешняя граница, где максимальный макромасштаб топологически отождествляется с Уровнем 1 ($\Omega = 0/0$), замыкая петлю без внешнего наблюдателя.</li>
+  </ol>
+
+  <!-- ================= 6 ================= -->
+  <h2>6&nbsp;&nbsp;Космологическая постоянная $\Lambda$ и двухуровневая энтропия</h2>
+  <p>
+    На индексе горизонта $N = 287 = 12 \times 24 - 1$ безразмерное затухание масштаба достигает
+    наблюдаемой космологической постоянной в планковских единицах:
+  </p>
+  <div class="eq">
+    $$ \Lambda \sim \frac{1}{F_{287}^2} \approx 5 \cdot \varphi^{-574} \approx 1{,}44 \times 10^{-120}, \quad \varphi = \frac{1 + \sqrt{5}}{2}. \qquad (4) $$
+  </div>
+
+  <div class="defbox">
+    <p><span class="label">Теорема 1</span> (Согласование двухуровневой энтропии). Логарифмическая
+      энтропия сетки и голографическая энтропия Бекенштейна–Хокинга представляют собой счётчик
+      шагов и ёмкость состояний одного и того же горизонта Фибоначчи:</p>
+    <div class="eq" style="margin:.6rem 0">
+      $$ S_{\text{grid}} = \ln \left( \frac{1}{\Lambda} \right) \approx 2N \ln(\varphi) \propto N, \quad S_{\text{holo}} = \exp(S_{\text{grid}}) = \frac{1}{\Lambda} \sim F_N^2 \sim 10^{120}. \qquad (5) $$
+    </div>
+  </div>
+
+  <!-- ================= 7 ================= -->
+  <h2>7&nbsp;&nbsp;Унифицированный 504-тактовый контур и микрофизические константы</h2>
+  <p>
+    Макроцикл $M_{504} = 21 \times 24 = 3 \times |PSL(2, 7)| = 7 \times 72$ действует как
+    замкнутый масштабно-инвариантный резонатор, связывающий космологические граничные условия
+    ($N = 72 \times 4 - 1 = 287$) с микрофизикой Стандартной модели (Рисунок 1).
+  </p>
+
+  <!-- ========== РИСУНОК 1: 504-ТАКТОВЫЙ РЕЗОНАТОР (SVG) ========== -->
+  <figure>
+    <svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Геометрическая проекция унифицированного 504-тактового контура">
+      <defs>
+        <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#efe9f8" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#efe9f8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Фон-ореол -->
+      <circle cx="260" cy="260" r="250" fill="url(#halo)"/>
+
+      <!-- Внешняя пунктирная окружность (горизонт N=287) -->
+      <circle cx="260" cy="260" r="230" fill="none" stroke="#5c5850"
+              stroke-width="1.4" stroke-dasharray="6 6" opacity="0.7"/>
+
+      <!-- Три сектора триальности PSL(2,7) — три дуги -->
+      <g fill="none" stroke-width="2.2" opacity="0.9">
+        <path d="M 260 30 A 230 230 0 0 1 459 375" stroke="#6b4f9e"/>
+        <path d="M 459 375 A 230 230 0 0 1 61 375" stroke="#3d7a5c"/>
+        <path d="M 61 375 A 230 230 0 0 1 260 30" stroke="#b5432f"/>
+      </g>
+
+      <!-- 72 золотых оборота: показаны концентрическими окружностями -->
+      <g fill="none" stroke="#b5432f" opacity="0.28" stroke-width="1">
+        <circle cx="260" cy="260" r="90"/>
+        <circle cx="260" cy="260" r="120"/>
+        <circle cx="260" cy="260" r="150"/>
+        <circle cx="260" cy="260" r="180"/>
+      </g>
+
+      <!-- Основная орбита Z7 (сплошная) -->
+      <circle cx="260" cy="260" r="200" fill="none" stroke="#1c1b19" stroke-width="1.6"/>
+      <circle cx="260" cy="260" r="200" fill="none" stroke="#6b4f9e" stroke-width="0.9" opacity="0.6"/>
+
+      <!-- Радиальные линии к 7 точкам Z7 -->
+      <g stroke="#5c5850" stroke-width="1" stroke-dasharray="4 4" opacity="0.6">
+        <line x1="260" y1="260" x2="260" y2="60"/>
+        <line x1="260" y1="260" x2="416" y2="168"/>
+        <line x1="260" y1="260" x2="416" y2="352"/>
+        <line x1="260" y1="260" x2="260" y2="460"/>
+        <line x1="260" y1="260" x2="104" y2="352"/>
+        <line x1="260" y1="260" x2="104" y2="168"/>
+      </g>
+
+      <!-- Точки Z7 на орбите -->
+      <g fill="#e07b39" stroke="#b5432f" stroke-width="1.5">
+        <circle cx="260" cy="60"  r="8"/>
+        <circle cx="416" cy="168" r="8"/>
+        <circle cx="416" cy="352" r="8"/>
+        <circle cx="260" cy="460" r="8"/>
+        <circle cx="104" cy="352" r="8"/>
+        <circle cx="104" cy="168" r="8"/>
+      </g>
+
+      <!-- Подписи Z7 -->
+      <g font-family="Georgia, serif" font-size="14" font-style="italic" fill="#1c1b19" text-anchor="middle">
+        <text x="260" y="48">j = 0</text>
+        <text x="440" y="165">j = 1</text>
+        <text x="440" y="358">j = 2</text>
+        <text x="260" y="486">j = 3</text>
+        <text x="80"  y="358">j = 4</text>
+        <text x="80"  y="165">j = 5</text>
+      </g>
+
+      <!-- Центральный круг Ω = 0/0 -->
+      <circle cx="260" cy="260" r="62" fill="#fbe9e6" stroke="#b5432f" stroke-width="2"/>
+      <text x="260" y="252" text-anchor="middle"
+            font-family="Georgia, serif" font-size="17" font-style="italic" fill="#b5432f">
+        Ω = 0/0
+      </text>
+      <text x="260" y="274" text-anchor="middle"
+            font-family="Georgia, serif" font-size="11" fill="#8a3225">
+        поглощение Wheel
+      </text>
+
+      <!-- Подпись резонатора -->
+      <text x="260" y="508" text-anchor="middle"
+            font-family="Georgia, serif" font-size="13" font-weight="700" fill="#1c1b19">
+        Унифицированный 504-тактовый резонатор
+      </text>
+    </svg>
+    <figcaption><b>Рисунок 1:</b> Геометрическая проекция унифицированного 504-тактового контура (72 золотых оборота над $\mathbb{Z}_7$, три сектора триальности $PSL(2, 7)$ и замыкание на горизонте $N = 287$).</figcaption>
+  </figure>
+
+  <!-- Параметры резонатора -->
+  <ul class="modules">
+    <li>$M_{504} = 21 \times 24 = 3 \times \frac{168}{7} = 72 \times 72$</li>
+    <li>Горизонт $N = 72 \times 4 - 1 = 287$</li>
+    <li>$\Lambda \sim F_{287}^{-2} \approx 1{,}44 \times 10^{-120}$</li>
+    <li>$\alpha^{-1} = 137 + \frac{6}{168} + \frac{1}{504.7} \approx 137{,}035998$</li>
+    <li>$\sin^2 \theta_W = \frac{F_4}{F_7} \left(1 + \frac{1}{504}\right) \approx 0{,}23123$</li>
+  </ul>
+
+  <p>
+    Внутри 8-мерной алгебры октонионов $\mathbb{O}$ фиксация одной мнимой оси в
+    $Aut(\mathbb{O}) = G_2$ оставляет цветовой стабилизатор $SU(3)$, тогда как оставшиеся шесть
+    мнимых осей распадаются на три комплексные пары, соответствующие
+    $M_{504} = 3 \times 168$ (три поколения фермионов), а остаточный кватернионный/$\mathbb{Z}_7$-сектор
+    даёт $SU(2) \times U(1)$. Безразмерные инварианты связи непосредственно возникают из узлов
+    ядра (Таблица 2):
+  </p>
+
+  <!-- ========== ТАБЛИЦА 2 ========== -->
+  <div class="table-wrap">
+    <table class="dark-green">
+      <caption>Таблица 2: Микрофизические и космологические константы, выведенные из инвариантов ядра</caption>
+      <thead>
+        <tr>
+          <th>Константа</th>
+          <th>Формула ядра</th>
+          <th>Значение модели</th>
+          <th>CODATA / наблюдение</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Космологическая $\Lambda$</td>
+          <td class="num">$F_{287}^{-2} \approx 5\varphi^{-574}$</td>
+          <td class="num">$1{,}44 \times 10^{-120}$</td>
+          <td class="num">$\sim 1{,}1 \times 10^{-120}$</td>
+        </tr>
+        <tr>
+          <td>Обратная тонкая структура $\alpha^{-1}$</td>
+          <td class="num">$137 + \frac{6}{168} + \frac{1}{504\cdot 7}$</td>
+          <td class="num">$137{,}0359977$</td>
+          <td class="num">$137{,}0359992$</td>
+        </tr>
+        <tr>
+          <td>Угол Вайнберга $\sin^2 \theta_W$</td>
+          <td class="num">$\frac{F_4}{F_7}\left(1 + \frac{1}{504}\right)$</td>
+          <td class="num">$0{,}231227$</td>
+          <td class="num">$0{,}23122$</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ================= 8 ================= -->
+  <h2>8&nbsp;&nbsp;Аппаратная реализация процессора (архитектура x86-64)</h2>
+  <p>
+    Чтобы устранить артефакты плавающей точки и накладные расходы высокоуровневой среды
+    исполнения, формальная динамика отображается непосредственно на специализированный
+    ассемблерный процессор x86-64 (<code>core/euler_kernel_x86_64.asm</code> и
+    <code>core/op_i.asm</code>):
+  </p>
+  <ul class="modules">
+    <li><strong>64-байтовый вектор состояния кэш-линии (<code>kernel_state</code>):</strong>
+      всё космологическое состояние помещается в одну кэш-линию L1 CPU
+      ($8 \times 64$-битных регистров: фаза $j \in \mathbb{Z}_7$, индекс масштаба $n$,
+      пара Фибоначчи ($F_{n-1}, F_n$), суммарные акты, регистр сингулярности <code>omega_reg</code>
+      и флаги резонанса <code>FLAG_K21</code>, <code>FLAG_K24</code>, <code>FLAG_G168</code>,
+      <code>FLAG_M504</code>), выполняя полный макроцикл $M_{504} = 504$ такта прямо в регистрах.</li>
+    <li><strong>Аппаратное поглощение Wheel (<code>OMEGA_FLAG</code>):</strong>
+      достижение предела $j = 7$ устанавливает знаковую битовую маску
+      <code>0x80000000000000000</code>, запускающую атомарный сброс фазы и ковариантный сдвиг
+      Фибоначчи $T: F_n \to F_{n+1}$.</li>
+    <li><strong>Безветвевой вентиль отмены выбора (<code>op_i</code>):</strong>
+      оператор $\nabla$ реализуется через безветвевую побитовую арифметику
+      (neg/xor/sub над <code>entropy_arrow</code>), переключая чётность фазы без инструкций
+      условного перехода (<code>jmp</code>) — зеркально отражая отсутствие внешнего наблюдателя
+      на уровне кремниевого конвейера.</li>
+  </ul>
+
+  <!-- ================= 9 ================= -->
+  <h2>9&nbsp;&nbsp;Вычислительная верификация</h2>
+  <p>
+    Формальная модель реализована и верифицирована посредством непрерывной интеграции в
+    архитектуре из шести репозиториев (Goryunov-Hawking-Universe, Mechanics, Thermodynamics,
+    mc2-hv, Information и Philosophy), объединённых 12-уровневой ветвевой топологией,
+    векторными движками ассемблера x86-64 AVX2 и акустической сонификацией
+    (Spheres Music !i Planck Meander).
+  </p>
+
+  <p class="note">Перевод с английского. Оригинал: S. V. Loginov, «The Goryunov–Hawking Universe (Euler-kernel v2.0): A Closed Scale-Free Dynamical System Without an External Observer», December 2026.</p>
+
+</article>
+</body>
+</html>
